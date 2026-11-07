@@ -1,0 +1,10 @@
+input_dataset: artifacts/data/qwen3.5-2b/d/annotated
+output_dataset: artifacts/data/qwen3.5-2b/d/augmented
+seed: 0
+augment_flawed: false
+
+stages:
+  fixed: true
+  obfuscation: true
+  commentary: true
+  junk: true

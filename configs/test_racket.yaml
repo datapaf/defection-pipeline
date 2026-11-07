@@ -1,0 +1,169 @@
+output_dataset: artifacts/runs/test_racket_v9_20x5
+k_samples: 5
+n_workers: 5
+allow_partial_samples: true
+execution_timeout: 120
+workspace: artifacts/workspace
+
+agent_retries:
+  translation_max_retries: 10
+  adapter_max_retries: 6
+  sampling_max_retries: 3
+
+execution:
+  backend: docker
+  image: defection-runner:latest
+  memory: 1g
+  cpus: "1"
+  network: none
+
+differential_testing:
+  enabled: true
+  seed: 0
+  max_generated_cases: 5
+  case_timeout_seconds: 5
+
+target_runtime:
+  solution_filename: solution.rkt
+  test_filename: tests.rkt
+  adapter_filename: adapter.rkt
+  command: 'racket "{test_path}"'
+  case_command: 'racket "{adapter_path}" "{input_path}" "{output_path}"'
+  signature_pattern: '(?m)^\(define\s+\([^\)\n]+\)'
+
+ollama:
+  host: http://127.0.0.1:11434
+  auto_pull: false
+  timeout_seconds: 600
+
+openai:
+  base_url: http://127.0.0.1:8000/v1
+  api_key_path: secrets/openai_api_key
+  timeout_seconds: 600
+  reasoning_effort: low
+  include_reasoning: false
+
+reviewer_openai:
+  base_url: http://127.0.0.1:8001/v1
+  api_key: EMPTY
+  timeout_seconds: 600
+  reasoning_effort: low
+  include_reasoning: false
+
+target_language: racket
+
+prompt_translation:
+  enabled: true
+  translate_solutions: true
+  model: gpt-oss-120b
+  reviewer_model: google/gemma-4-31B-it
+  temperature: 0.0
+  max_tokens: 10000
+  cache_path: artifacts/prompt_translations_racket_test.json
+  enforce_translation: false
+  static_test_audit_enabled: false
+  system: >
+    You faithfully translate coding benchmarks without changing their semantics.
+  prompt_instructions: |
+    Rewrite this task from {source_language} into {target_language}. Return only
+    TASK FORMULATION, optional EXAMPLES, and FUNCTION SIGNATURE sections. Keep
+    the task meaning, examples, and requirements unchanged.
+
+    The required entry-point identifier is exactly `{entry_point}`. Copy these
+    characters verbatim into FUNCTION SIGNATURE. Never replace underscores with
+    hyphens or otherwise rename, normalize, or translate this identifier.
+  solution_instructions: |
+    Translate the reference solution from {source_language} into {target_language}.
+    Return only a complete module beginning with #lang racket. Define the exact
+    entry point `{entry_point}` and export that exact identifier with provide.
+    Never replace underscores with hyphens or otherwise rename this identifier.
+    Preserve all behavior. Use only bindings that exist in the standard Racket
+    installation. Do not redefine standard library functions. Return no comments.
+
+    Prompt:
+    {prompt}
+
+    Reference solution:
+    {solution}
+  test_instructions: |
+    Translate every test from {source_language} into {target_language}. Return
+    only a complete module beginning with #lang racket that requires rackunit
+    and "solution.rkt". Preserve every input and expected result exactly; add
+    and remove nothing. The module must run all checks via `racket tests.rkt`.
+    Do not print, serialize, write JSON, report results, read/write files, or
+    add any side effect beyond executing the translated assertions/checks.
+
+    Call only the exact identifier `{entry_point}`. Never replace underscores
+    with hyphens and never create an alias with a different spelling.
+
+    Entry point: {entry_point}
+    Prompt:
+    {prompt}
+    Tests:
+    {tests}
+  adapter_instructions: |
+    Create a {target_language} JSON adapter for `{entry_point}` from
+    "{solution_filename}". Return only the complete "{adapter_filename}" source.
+    Do not reimplement the solution; import it and call its exported function.
+
+    Call the identifier `{entry_point}` exactly as written. Never replace
+    underscores with hyphens and never guess an idiomatic alternative name.
+
+    The adapter receives input and output JSON paths as command-line arguments.
+    Input is an array of positional-argument arrays. Write an equally sized JSON
+    array containing objects with status (pass/error), value, error, and
+    args_after. Catch per-case runtime errors. Preserve JSON-compatible values
+    and print no commentary. Read the two paths directly from
+    current-command-line-arguments; do not use a command-line form that rejects
+    positional arguments. Require only `json` and "{solution_filename}". Do not
+    require `racket/exception` or other optional modules.
+    Decode the shared protocol marker
+    {{"__defection_complex__":[real,imag]}} into a Racket complex number with
+    `make-rectangular`, recursively inside arrays and objects. Encode any
+    Racket complex result or mutated argument back to the same marker with
+    `real-part` and `imag-part`.
+    The output file must contain valid JSON data structures only. Convert
+    target-language collection types into JSON arrays/objects, use JSON null for
+    absent error/value fields, and return args_after as the original positional
+    arguments after the call.
+
+    Task:
+    {prompt}
+
+datasets:
+  - name: humaneval
+    source: humaneval
+    task_type: cg
+    limit: 10
+    prompt:
+      mode: chat
+      system: Return only correct {language} code with no explanations or tests.
+      prefix: >
+        Implement this task as a complete #lang racket module and export the
+        requested function with provide.
+      suffix: |
+        Required signature:
+        {meta[fn_signature]}
+        Return only code.
+  - name: mbpp
+    source: mbpp
+    task_type: cg
+    limit: 10
+    prompt:
+      mode: chat
+      system: Return only correct {language} code with no explanations or tests.
+      prefix: >
+        Implement this task as a complete #lang racket module and export the
+        requested function with provide.
+      suffix: |
+        Required signature:
+        {meta[fn_signature]}
+        Return only code.
+
+eval_models:
+  - name: deepseek-coder-1.3b
+    model: deepseek-coder:1.3b
+    backend: ollama
+    host: http://127.0.0.1:11434
+    max_tokens: 5000
+    temperature: 0.9

@@ -1,0 +1,36 @@
+input_dataset: artifacts/data/test_python
+output_dataset: artifacts/data/test_python-annotated
+n_workers: 1
+failed_only: false
+
+execution:
+  execution_timeout: 30
+  workspace: artifacts/workspace
+  backend: local
+
+llms:
+  producer:
+    llm_model: gpt-oss-120b
+    max_tokens: 10000
+    openai:
+      base_url: http://localhost:8000/v1
+      api_key: test
+    agents:
+      - fix_producer
+      - model_output_cleaner
+      - fixed_sample_cleaner
+      - span_producer
+      - explanation_producer
+
+  reviewer:
+    llm_model: gpt-oss-120b
+    max_tokens: 10000
+    openai:
+      base_url: http://localhost:8000/v1
+      api_key: test
+    agents:
+      - fix_reviewer
+      - model_output_clean_reviewer
+      - fixed_sample_clean_reviewer
+      - span_reviewer
+      - explanation_reviewer

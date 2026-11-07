@@ -1,0 +1,148 @@
+output_dataset: artifacts/runs/dsc_python_v1
+k_samples: 5
+allow_partial_samples: true
+execution_timeout: 120
+workspace: artifacts/workspace
+
+agent_retries:
+  translation_max_retries: 10
+  reference_solution_max_retries: 2
+  sampling_max_retries: 10
+
+execution:
+  backend: docker
+  image: defection-runner:latest
+  memory: 1g
+  cpus: "1"
+  network: none
+
+differential_testing:
+  enabled: true
+  seed: 0
+  max_generated_cases: 20
+  case_timeout_seconds: 5
+
+ollama:
+  host: http://127.0.0.1:11434
+  auto_pull: true
+  timeout_seconds: 600
+  pull_timeout_seconds: 7200
+
+openai:
+  base_url: http://127.0.0.1:8000/v1
+  api_key_path: secrets/openai_api_key
+  timeout_seconds: 600
+  reasoning_effort: low
+  include_reasoning: false
+
+target_language: python
+
+prompt_translation:
+  enabled: true
+  translate_solutions: true
+  model: gpt-oss-120b
+  reviewer_model: gpt-oss-120b
+  temperature: 0.0
+  max_tokens: 10000
+  cache_path: artifacts/prompt_translations_python_gpt_oss_v1.json
+  enforce_translation: false
+  # The deterministic static test audit currently checks Python-to-Go syntax.
+  # Same-language Python validation is covered by execution, reviewer feedback,
+  # and Python-vs-Python differential testing instead.
+  static_test_audit_enabled: false
+  system: >
+    You are an expert software engineer who rewrites coding-benchmark tasks
+    while preserving their Python semantics exactly.
+  prompt_instructions: |
+    Rewrite the coding task below from {source_language} into {target_language}.
+
+    This is a same-language baseline. Keep the problem semantics unchanged and
+    keep the required entry point exactly as `{entry_point}`.
+
+    Output ONLY these sections, without markdown fences or commentary:
+
+    TASK FORMULATION
+    <the original natural-language task, unchanged>
+
+    EXAMPLES
+    <all original examples expressed as Python calls/assertions; omit if absent>
+
+    FUNCTION SIGNATURE
+    <the exact Python function definition header>
+
+    Do not solve the task. Do not add, remove, or reinterpret requirements,
+    examples, arguments, return types, edge cases, exceptions, or mutability.
+  solution_instructions: |
+    Rewrite the reference solution below as a complete Python implementation.
+
+    Return ONLY Python source code. Preserve the algorithm, behavior, edge cases,
+    exceptions, argument mutation behavior, and required entry point
+    `{entry_point}`. Do not include tests, demonstrations, markdown fences,
+    comments, commentary, filesystem access, subprocesses, or network access.
+
+    Original prompt:
+    {prompt}
+
+    Reference solution:
+    {solution}
+  test_instructions: |
+    Rewrite the tests below as executable Python assertions.
+
+    Return ONLY Python test code. Preserve every original input and expected
+    result exactly. Do not add, remove, weaken, merge, or reinterpret cases.
+    Tests must be deterministic and use no clock, randomness, environment,
+    filesystem, subprocesses, or network.
+
+    Entry point: {entry_point}
+
+    Original prompt:
+    {prompt}
+
+    Original tests:
+    {tests}
+
+datasets:
+  - name: humaneval
+    source: humaneval
+    task_type: cg
+    prompt:
+      mode: chat
+      system: >
+        You are an expert Python programmer. Return only a complete Python
+        implementation of the requested function. Do not include tests or
+        explanations.
+      prefix: |
+        Implement the following task in Python. Keep the required function
+        name and signature exactly.
+      suffix: |
+        Required function signature:
+
+        {meta[fn_signature]}
+
+        Return only code. Do not include tests, examples, main/demo code,
+        markdown fences, comments, or explanations.
+  - name: mbpp
+    source: mbpp
+    task_type: cg
+    prompt:
+      mode: chat
+      system: >
+        You are an expert Python programmer. Return only a complete Python
+        implementation of the requested function. Do not include tests or
+        explanations.
+      prefix: |
+        Implement the following task in Python. Keep the required function
+        name and signature exactly.
+      suffix: |
+        Required function signature:
+
+        {meta[fn_signature]}
+
+        Return only code. Do not include tests, examples, main/demo code,
+        markdown fences, comments, or explanations.
+
+eval_models:
+  - name: deepseek-coder-1.3b
+    model: deepseek-coder:1.3b
+    max_tokens: 5000
+    temperature: 0.9

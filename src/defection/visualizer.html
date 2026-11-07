@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Defection visualizer</title>
+  <link rel="stylesheet" href="/static/prism/themes/prism-tomorrow.min.css" />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #171d25;
+      --panel-2: #1d2530;
+      --stroke: #2a3441;
+      --text: #e7ecf1;
+      --muted: #93a0ae;
+      --accent: #5b9fd4;
+      --accent-soft: rgba(91, 159, 212, 0.16);
+      --fail: #d96b6b;
+      --mono: "Cascadia Code", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      --sans: "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .sidebar-head {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 0;
+    }
+    .sidebar-head label {
+      flex: 1;
+      min-width: 0;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    label[hidden] {
+      display: none;
+    }
+    aside > label + label { margin-top: 12px; }
+    .sidebar-filter {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 2px;
+      font-size: 13px;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sidebar-filter input[type="checkbox"],
+    .syntax-toggle input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      flex-shrink: 0;
+      border: 1px solid var(--stroke);
+      border-radius: 3px;
+      background: var(--panel-2);
+      cursor: pointer;
+      position: relative;
+    }
+    .sidebar-filter input[type="checkbox"]:checked,
+    .syntax-toggle input[type="checkbox"]:checked {
+      background: var(--accent-soft);
+      border-color: rgba(91, 159, 212, 0.65);
+    }
+    .sidebar-filter input[type="checkbox"]:checked::after,
+    .syntax-toggle input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 4px;
+      height: 8px;
+      border: solid var(--accent);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .sidebar-filter input[type="checkbox"]:focus-visible,
+    .syntax-toggle input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    select, input[type="search"] {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--stroke);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font: 13px var(--sans);
+      text-transform: none;
+      letter-spacing: 0;
+      width: 100%;
+    }
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--stroke);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font: 13px var(--sans);
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      height: 100vh;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    aside {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--stroke);
+      background: var(--panel);
+      overflow: hidden;
+      padding: 16px;
+      min-height: 0;
+      height: 100%;
+      max-height: 100%;
+      z-index: 2;
+      transition: opacity 0.2s ease;
+    }
+    aside.sidebar-loading {
+      opacity: 0.42;
+      pointer-events: none;
+      user-select: none;
+      cursor: wait;
+    }
+    aside.sidebar-loading::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 20, 25, 0.35);
+      border-radius: 0;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .layout.ui-locked {
+      pointer-events: none;
+      user-select: none;
+      cursor: wait;
+    }
+    .layout.ui-locked > * {
+      opacity: 0.42;
+    }
+    .sidebar-dataset-panel {
+      flex-shrink: 0;
+      overflow: visible;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--stroke);
+      margin-bottom: 8px;
+    }
+    .sidebar-dataset-panel .sidebar-split[hidden] {
+      display: none !important;
+    }
+    .sidebar-dataset-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar-dataset-panel .sidebar-split:not([hidden]) {
+      display: block;
+    }
+    .sidebar-dataset-panel .chip-list {
+      margin-top: 10px;
+    }
+    .sidebar-body .sidebar-samples-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .sidebar-body .sidebar-samples-head .section-title {
+      margin: 0;
+    }
+    .sidebar-body .sidebar-samples-filters {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .sidebar-body .sidebar-samples-filter {
+      flex-shrink: 0;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .sidebar-samples-search {
+      flex-shrink: 0;
+      width: 100%;
+      margin: 0 0 8px;
+    }
+    .sidebar-samples-scroll,
+    .detail-scroll {
+      scrollbar-width: auto;
+      scrollbar-color: #3a4658 var(--bg);
+    }
+    .sidebar-samples-scroll::-webkit-scrollbar,
+    .detail-scroll::-webkit-scrollbar {
+      width: 15px;
+    }
+    .sidebar-samples-scroll::-webkit-scrollbar-track,
+    .detail-scroll::-webkit-scrollbar-track {
+      background: var(--bg);
+      border-radius: 7px;
+    }
+    .sidebar-samples-scroll::-webkit-scrollbar-thumb,
+    .detail-scroll::-webkit-scrollbar-thumb {
+      background: #3a4658;
+      border-radius: 7px;
+      border: 2px solid var(--bg);
+    }
+    .sidebar-samples-scroll::-webkit-scrollbar-thumb:hover,
+    .detail-scroll::-webkit-scrollbar-thumb:hover {
+      background: #4a586c;
+    }
+    .sidebar-samples-scroll {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding-right: 8px;
+      scrollbar-color: #3a4658 var(--panel);
+    }
+    .sidebar-samples-scroll::-webkit-scrollbar-track {
+      background: var(--panel);
+    }
+    .sidebar-samples-scroll::-webkit-scrollbar-thumb {
+      border-color: var(--panel);
+    }
+    .sidebar-body {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex: 1;
+      min-height: 0;
+    }
+    .detail-scroll {
+      display: flex;
+      align-items: stretch;
+      overflow: auto;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+    }
+    .detail-scroll.detail-loading {
+      pointer-events: none;
+      user-select: none;
+      cursor: wait;
+    }
+    .detail-scroll.detail-loading::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 20, 25, 0.45);
+      z-index: 30;
+      pointer-events: none;
+    }
+    main { flex: 1; min-width: 0; overflow: visible; padding: 16px 20px 40px; }
+    .section-title {
+      margin: 18px 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stats-list {
+      display: grid;
+      gap: 8px;
+    }
+    .stat-card {
+      border: 1px solid var(--stroke);
+      border-radius: 10px;
+      background: var(--panel-2);
+      padding: 10px 12px;
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .row-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 0;
+    }
+    .row-item {
+      text-align: left;
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: inherit;
+    }
+    .row-item:hover { border-color: var(--accent); }
+    .row-item:focus { outline: none; }
+    .row-item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .row-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .row-item.active:focus-visible {
+      outline: none;
+    }
+    .row-item .top {
+      margin-bottom: 4px;
+      font-size: 13px;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .row-item .meta {
+      color: var(--muted);
+      font-size: 12px;
+      word-break: break-word;
+    }
+    .status-pill {
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+    .status-pill.fail {
+      color: #ffd7d7;
+      background: rgba(217, 107, 107, 0.18);
+      border-color: rgba(217, 107, 107, 0.45);
+    }
+    .status-pill.aug {
+      color: #d7e7ff;
+      background: rgba(107, 156, 217, 0.18);
+      border-color: rgba(107, 156, 217, 0.45);
+    }
+    .row-item .pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .empty { color: var(--muted); padding: 40px 12px; text-align: center; }
+    .error { color: var(--fail); padding: 16px; }
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .detail-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-family: var(--mono);
+      font-weight: 650;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-list .empty-facet {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0;
+    }
+    .chip {
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .chip strong { color: var(--text); font-weight: 600; }
+    .chip-list .chip { background: var(--panel-2); }
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      background: var(--panel-2);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow: visible;
+    }
+    details summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .sub-item {
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      background: var(--panel-2);
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .sub-item:last-child { margin-bottom: 0; }
+    .sub-item summary {
+      cursor: pointer;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+    .sub-item[open] summary { margin-bottom: 8px; }
+    .card > summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      margin: 0;
+    }
+    .card[open] > summary { margin-bottom: 8px; }
+    .token-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid var(--stroke);
+      background: transparent;
+    }
+    .legend-swatch.label-1 { background: #ffe566; border-color: #d4b800; }
+    .legend-swatch.label-2 { background: #00d4ff; border-color: #0099cc; }
+    .legend-swatch.label-3 { background: #ff5252; border-color: #c62828; }
+    .legend-swatch.label-minus-100 { background: #44506a; border-color: #2e3748; }
+    .code-highlight {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--mono);
+      font-variant-ligatures: none;
+      font-size: 12px;
+      line-height: 1.5;
+      background: var(--panel-2);
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow: visible;
+      tab-size: 4;
+    }
+    .code-highlight code {
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      white-space: inherit;
+      background: transparent !important;
+      text-shadow: none;
+    }
+    .code-highlight .token.comment,
+    .code-highlight .token.prolog,
+    .code-highlight .token.doctype,
+    .code-highlight .token.cdata {
+      color: #8b9cb3;
+    }
+    .syntax-toggle {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      font-size: inherit;
+      line-height: inherit;
+      color: inherit;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .syntax-toggle input {
+      flex-shrink: 0;
+    }
+    .tok {
+      border-radius: 0;
+    }
+    .tok.label-1 {
+      background: rgba(255, 229, 102, 0.3);
+    }
+    .tok.label-2 {
+      background: rgba(0, 212, 255, 0.8);
+    }
+    .tok.label-3 {
+      background: rgba(255, 82, 82, 0.3);
+    }
+    .tok.label--100 {
+      color: var(--muted);
+      opacity: 0.8;
+    }
+    .tok.label-1.span-active {
+      background: rgba(255, 229, 102, 0.5);
+    }
+    .tok.label-2.span-active {
+      background: rgba(0, 212, 255, 1);
+    }
+    .tok.label-3.span-active {
+      background: rgba(255, 82, 82, 0.5);
+    }
+    .tok[data-span-id] {
+      cursor: help;
+    }
+    .ws-glyph {
+      display: inline;
+      font-weight: 700;
+      opacity: 0.95;
+      user-select: none;
+      pointer-events: none;
+    }
+    .ws-glyph-newline {
+      color: #f2b84a;
+    }
+    .ws-glyph-tab {
+      color: #8ec8ff;
+    }
+    .section-group {
+      margin-bottom: 4px;
+    }
+    .section-group-label {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .section-group-divider {
+      margin: 20px 0 16px;
+      border: 0;
+      border-top: 1px solid var(--stroke);
+    }
+    .sidebar-stats-btn {
+      width: 100%;
+      margin-top: 0;
+      background: var(--accent-soft);
+      border-color: rgba(91, 159, 212, 0.45);
+    }
+    .sidebar-stats-btn:hover {
+      background: rgba(91, 159, 212, 0.24);
+    }
+    .stats-page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stats-page-header h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .stats-page-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin: -12px 0 20px;
+    }
+    .stats-section {
+      margin-bottom: 28px;
+    }
+    .stats-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .stats-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stats-tile {
+      border: 1px solid var(--stroke);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 14px 16px;
+    }
+    .stats-tile.wide {
+      grid-column: 1 / -1;
+    }
+    .stats-tile-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .stats-tile-value {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .stats-tile-value.small {
+      font-size: 18px;
+    }
+    .stats-tile-pct {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .stats-chart-card {
+      border: 1px solid var(--stroke);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 14px 16px 12px;
+      margin-bottom: 12px;
+    }
+    .stats-chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stats-chart-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .stats-chart-actions button {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .stats-chart-wrap {
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .stats-chart-wrap img.stats-chart-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .stats-empty-chart {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 24px 12px;
+      text-align: center;
+      background: var(--panel-2);
+      border-radius: 6px;
+      border: 1px dashed var(--stroke);
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside id="sidebar">
+      <div class="sidebar-dataset-panel">
+        <div class="sidebar-dataset-controls">
+          <div class="sidebar-head">
+            <label>Dataset
+              <select id="datasetSelect" disabled>
+                <option value="">Scanning datasets…</option>
+              </select>
+            </label>
+          </div>
+          <div id="splitField" class="sidebar-split" hidden>
+            <select id="splitSelect" aria-label="Split"></select>
+          </div>
+          <button id="showStatisticsBtn" type="button" class="sidebar-stats-btn">Show statistics</button>
+        </div>
+        <div class="chip-list" id="facetTagList"></div>
+      </div>
+      <div class="sidebar-body">
+        <div class="sidebar-samples-head">
+          <div class="section-title">Samples</div>
+          <div class="sidebar-samples-filters">
+            <label class="sidebar-filter sidebar-samples-filter">
+              <input id="hallucinatedOnly" type="checkbox" />
+              Failed only
+            </label>
+            <label class="sidebar-filter sidebar-samples-filter">
+              <input id="passedOnly" type="checkbox" />
+              Passed only
+            </label>
+          </div>
+        </div>
+        <input
+          id="filterSearch"
+          class="sidebar-samples-search"
+          type="search"
+          placeholder="task id, code, stderr…"
+          aria-label="Search samples"
+        />
+        <div class="sidebar-samples-scroll">
+          <div class="row-list" id="rowList"></div>
+        </div>
+      </div>
+    </aside>
+    <div class="detail-scroll">
+    <main id="detail">
+      <div class="empty">Scanning datasets…</div>
+    </main>
+    </div>
+  </div>
+  <script src="/static/prism/prism.min.js"></script>
+  <script src="/static/prism/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script>
+    if (window.Prism?.plugins?.autoloader) {
+      Prism.plugins.autoloader.languages_path = "/static/prism/components/";
+    }
+  </script>
+  <script>
+    const els = {
+      layout: document.querySelector(".layout"),
+      sidebar: document.getElementById("sidebar"),
+      datasetSelect: document.getElementById("datasetSelect"),
+      splitSelect: document.getElementById("splitSelect"),
+      splitField: document.getElementById("splitField"),
+      hallucinatedOnly: document.getElementById("hallucinatedOnly"),
+      passedOnly: document.getElementById("passedOnly"),
+      filterSearch: document.getElementById("filterSearch"),
+      facetTagList: document.getElementById("facetTagList"),
+      showStatisticsBtn: document.getElementById("showStatisticsBtn"),
+      rowList: document.getElementById("rowList"),
+      detail: document.getElementById("detail"),
+    };
+
+    let catalog = [];
+    let payload = null;
+    let selectedKey = null;
+    let selectedSplit = "";
+    let uncertaintySyntaxHighlighting = true;
+    let showUncertaintyInput = false;
+    let mainView = "detail";
+    const detailCache = new Map();
+    let detailRequestSeq = 0;
+    let searchMatchIds = null;
+    let searchRequestSeq = 0;
+    let searchTimer = null;
+
+    function setSidebarLoading(loading) {
+      els.sidebar.classList.toggle("sidebar-loading", loading);
+      els.sidebar.setAttribute("aria-busy", loading ? "true" : "false");
+    }
+
+    function setUiLocked(locked, message) {
+      els.layout.classList.toggle("ui-locked", locked);
+      els.layout.setAttribute("aria-busy", locked ? "true" : "false");
+      els.datasetSelect.disabled = locked;
+      if (locked) {
+        els.datasetSelect.innerHTML = `<option value="">${esc(message || "Scanning datasets…")}</option>`;
+        els.detail.innerHTML = `<div class="empty">${esc(message || "Scanning datasets…")}</div>`;
+        els.rowList.innerHTML = "";
+        els.facetTagList.innerHTML = "";
+        els.splitField.hidden = true;
+        els.splitSelect.innerHTML = "";
+      }
+    }
+
+    function clearDatasetView() {
+      payload = null;
+      selectedKey = null;
+      selectedSplit = "";
+      detailCache.clear();
+      detailRequestSeq += 1;
+      searchMatchIds = null;
+      searchRequestSeq += 1;
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
+      els.splitField.hidden = true;
+      els.splitSelect.innerHTML = "";
+      els.hallucinatedOnly.checked = false;
+      els.passedOnly.checked = false;
+      els.filterSearch.value = "";
+      els.facetTagList.innerHTML = "";
+      els.rowList.innerHTML = "";
+      els.detail.innerHTML = '<div class="empty">Select dataset</div>';
+      const url = new URL(location.href);
+      url.searchParams.delete("dataset");
+      history.replaceState(null, "", url);
+    }
+
+    function populateDatasetSelect() {
+      const options = ['<option value="">Select dataset...</option>'].concat(
+        catalog.map((ds) =>
+          `<option value="${esc(ds.id)}">${esc(ds.label)} (${ds.n_rows} rows)</option>`
+        )
+      );
+      els.datasetSelect.innerHTML = options.join("");
+      els.datasetSelect.value = "";
+      els.datasetSelect.disabled = false;
+    }
+
+    function esc(text) {
+      return String(text ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escVisibleWhitespace(text) {
+      return String(text ?? "")
+        .replace(/\r/g, "\\r")
+        .replace(/\n/g, "\\n")
+        .replace(/\t/g, "\\t");
+    }
+
+    function escAnnotatedSample(text) {
+      const withVisibleTagInner = String(text ?? "").replace(
+        /(<\d+_(?:RWRT|INSRT|RM)>)([\s\S]*?)(<\/\d+_(?:RWRT|INSRT|RM)>)/gi,
+        (_, open, inner, close) => open + escVisibleWhitespace(inner) + close
+      );
+      return esc(withVisibleTagInner);
+    }
+
+    function formatBlockText(key, text, visibleWhitespaceKeys) {
+      if (visibleWhitespaceKeys.includes(key)) {
+        return escAnnotatedSample(text) || "(empty)";
+      }
+      return esc(text) || "(empty)";
+    }
+
+    function rowKey(row) {
+      // Prefer stable unique id from the list payload. Fall back to a composite
+      // key for older rows that predate lazy loading.
+      if (row.row_id != null && row.row_id !== "") {
+        return `id:${row.row_id}`;
+      }
+      const language = row.target_language || row.language || "";
+      return `${row.split || ""}::${row.idx}::${row.dataset}::${row.task_id}::${language}`;
+    }
+
+    async function loadCatalog() {
+      setUiLocked(true, "Scanning datasets…");
+      try {
+        const res = await fetch("/api/datasets");
+        if (!res.ok) throw new Error(`Failed to list datasets (${res.status})`);
+        const data = await res.json();
+        catalog = data.datasets || [];
+        setUiLocked(false);
+        if (!catalog.length) {
+          els.datasetSelect.innerHTML = '<option value="">No local HF datasets found</option>';
+          els.datasetSelect.disabled = false;
+          els.detail.innerHTML = '<div class="empty">No Hugging Face datasets found under the configured root (usually artifacts/).</div>';
+          return;
+        }
+        populateDatasetSelect();
+        clearDatasetView();
+      } catch (err) {
+        setUiLocked(false);
+        throw err;
+      }
+    }
+
+    async function loadDataset(datasetId) {
+      if (!datasetId) {
+        clearDatasetView();
+        return;
+      }
+      setSidebarLoading(true);
+      try {
+        els.detail.innerHTML = '<div class="empty">Loading dataset…</div>';
+        const res = await fetch(`/api/datasets/${encodeURIComponent(datasetId)}`);
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ error: res.statusText }));
+          els.detail.innerHTML = `<div class="error">${esc(err.error || "Failed to load dataset")}</div>`;
+          els.splitField.hidden = true;
+          els.splitSelect.innerHTML = "";
+          selectedSplit = "";
+          return;
+        }
+        payload = await res.json();
+        detailCache.clear();
+        detailRequestSeq += 1;
+        searchMatchIds = null;
+        searchRequestSeq += 1;
+        if (searchTimer) {
+          clearTimeout(searchTimer);
+          searchTimer = null;
+        }
+        const splits = payload.splits || {};
+        const splitKeys = Object.keys(splits);
+        if (splitKeys.length) {
+          const preferred = ["train", "valid", "test"].
+            concat(splitKeys.filter((key) => !["train", "valid", "test"].includes(key)));
+          els.splitSelect.innerHTML = preferred
+            .filter((key) => splitKeys.includes(key))
+            .map((key) => `<option value="${esc(key)}">${esc(key)} (${splits[key]} rows)</option>`)
+            .join("");
+          selectedSplit = splits.train ? "train" : splitKeys[0];
+          els.splitSelect.value = selectedSplit;
+          els.splitField.hidden = false;
+        } else {
+          els.splitField.hidden = true;
+          els.splitSelect.innerHTML = "";
+          selectedSplit = "";
+        }
+        els.hallucinatedOnly.checked = false;
+        els.passedOnly.checked = false;
+        mainView = "detail";
+        selectedKey = payload.rows.length ? rowKey(payload.rows[0]) : null;
+        renderFacets();
+        ensureSelectedVisible();
+        renderList();
+        await renderDetail();
+        const url = new URL(location.href);
+        url.searchParams.set("dataset", datasetId);
+        history.replaceState(null, "", url);
+      } finally {
+        setSidebarLoading(false);
+      }
+    }
+
+    function uniqueValues(values) {
+      return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    }
+
+    function renderFacet(container, values) {
+      if (!values.length) {
+        container.innerHTML = '<span class="empty-facet">None</span>';
+        return;
+      }
+      container.innerHTML = values.map((value) => `<span class="chip">${esc(value)}</span>`).join("");
+    }
+
+    function formatInteger(value) {
+      return Number(value || 0).toLocaleString("en-US");
+    }
+
+    function formatAverage(value, digits = 1) {
+      return Number(value || 0).toFixed(digits);
+    }
+
+    function formatPercentOf(part, whole, digits = 1) {
+      const total = Number(whole || 0);
+      if (!total) {
+        return "0.0%";
+      }
+      return `${((Number(part || 0) / total) * 100).toFixed(digits)}%`;
+    }
+
+    function formatStatCount(count, total, { showShare = true } = {}) {
+      const formatted = formatInteger(count);
+      if (!showShare) {
+        return esc(formatted);
+      }
+      const pct = formatPercentOf(count, total);
+      return `${esc(formatted)}<span class="stats-tile-pct">(${esc(pct)})</span>`;
+    }
+
+    function activeStatistics() {
+      const summary = payload?.summary || {};
+      const bySplit = summary.statistics_by_split || {};
+      if (selectedSplit && bySplit[selectedSplit]) {
+        return bySplit[selectedSplit];
+      }
+      return summary.statistics || null;
+    }
+
+    function renderHistogramCard(title, pngBase64, chartId) {
+      if (!pngBase64) {
+        return `
+          <div class="stats-chart-card">
+            <div class="stats-chart-head">
+              <div class="stats-chart-title">${esc(title)}</div>
+            </div>
+            <div class="stats-empty-chart">No data for this selection.</div>
+          </div>
+        `;
+      }
+      const src = `data:image/png;base64,${pngBase64}`;
+      return `
+        <div class="stats-chart-card">
+          <div class="stats-chart-head">
+            <div class="stats-chart-title">${esc(title)}</div>
+            <div class="stats-chart-actions">
+              <button type="button" data-download-chart="${esc(chartId)}" data-download-name="${esc(chartId)}.png">Download PNG</button>
+            </div>
+          </div>
+          <div class="stats-chart-wrap">
+            <img
+              class="stats-chart-image"
+              id="${esc(chartId)}"
+              src="${src}"
+              alt="${esc(title)}"
+            />
+          </div>
+        </div>
+      `;
+    }
+
+    function mountStatisticsCharts() {
+      for (const btn of els.detail.querySelectorAll("[data-download-chart]")) {
+        btn.addEventListener("click", () => {
+          const img = document.getElementById(btn.dataset.downloadChart);
+          if (!img?.src) {
+            return;
+          }
+          const link = document.createElement("a");
+          link.download = btn.dataset.downloadName || "chart.png";
+          link.href = img.src;
+          link.click();
+        });
+      }
+    }
+
+    function renderStatisticsPage() {
+      const stats = activeStatistics();
+      if (!stats) {
+        els.detail.innerHTML = '<div class="empty">Load a dataset to view statistics.</div>';
+        return;
+      }
+      const splitNote = selectedSplit
+        ? `Showing statistics for split <strong>${esc(selectedSplit)}</strong>.`
+        : "Showing statistics for the full dataset.";
+      const samples = stats.samples || {};
+      const spans = stats.spans || {};
+      const tokens = stats.tokens || {};
+      const charts = stats.charts || {};
+
+      const spanCountChartId = "chart-spans-count";
+      const spanMaxLengthChartId = "chart-spans-max-length";
+      const spanAvgLengthChartId = "chart-spans-avg-length";
+      const spanMinLengthChartId = "chart-spans-min-length";
+      const tokenCountChartId = "chart-tokens-count";
+      const tokenPercentageChartId = "chart-tokens-percentage";
+
+      els.detail.innerHTML = `
+        <div class="stats-page-header">
+          <h2>Statistics</h2>
+        </div>
+        <p class="stats-page-subtitle">${splitNote}</p>
+
+        <section class="stats-section">
+          <h3 class="stats-section-title">Samples</h3>
+          <div class="stats-tiles">
+            <div class="stats-tile">
+              <div class="stats-tile-label">Total samples</div>
+              <div class="stats-tile-value">${formatStatCount(samples.total, samples.total, { showShare: false })}</div>
+            </div>
+            <div class="stats-tile">
+              <div class="stats-tile-label">Hallucinated samples</div>
+              <div class="stats-tile-value">${formatStatCount(samples.hallucinated, samples.total)}</div>
+            </div>
+            <div class="stats-tile">
+              <div class="stats-tile-label">Correct samples</div>
+              <div class="stats-tile-value">${formatStatCount(samples.correct, samples.total)}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-section">
+          <h3 class="stats-section-title">Hallucinated spans (RWRT / RM)</h3>
+          <div class="stats-tiles">
+            <div class="stats-tile">
+              <div class="stats-tile-label">Total hallucinated spans</div>
+              <div class="stats-tile-value">${formatStatCount(spans.total, spans.total, { showShare: false })}</div>
+            </div>
+            <div class="stats-tile">
+              <div class="stats-tile-label">Minimum length</div>
+              <div class="stats-tile-value small">${esc(formatInteger(spans.minimum_length))} tokens</div>
+            </div>
+            <div class="stats-tile">
+              <div class="stats-tile-label">Average length</div>
+              <div class="stats-tile-value small">${esc(formatAverage(spans.average_length))} tokens</div>
+            </div>
+            <div class="stats-tile">
+              <div class="stats-tile-label">Maximum length</div>
+              <div class="stats-tile-value small">${esc(formatInteger(spans.maximum_length))} tokens</div>
+            </div>
+          </div>
+          ${renderHistogramCard(
+            "Count vs. samples",
+            charts.spans_count_per_sample,
+            spanCountChartId
+          )}
+          ${renderHistogramCard(
+            "Max. length vs. samples",
+            charts.spans_max_length_per_sample,
+            spanMaxLengthChartId
+          )}
+          ${renderHistogramCard(
+            "Avg. length vs. samples",
+            charts.spans_avg_length_per_sample,
+            spanAvgLengthChartId
+          )}
+          ${renderHistogramCard(
+            "Min. length vs. samples",
+            charts.spans_min_length_per_sample,
+            spanMinLengthChartId
+          )}
+        </section>
+
+        <section class="stats-section">
+          <h3 class="stats-section-title">Hallucinated tokens</h3>
+          <div class="stats-tiles">
+            <div class="stats-tile">
+              <div class="stats-tile-label">Total hallucinated tokens</div>
+              <div class="stats-tile-value">${formatStatCount(tokens.total, tokens.total, { showShare: false })}</div>
+            </div>
+          </div>
+          ${renderHistogramCard(
+            "Count vs. samples",
+            charts.tokens_count_per_sample,
+            tokenCountChartId
+          )}
+          ${renderHistogramCard(
+            "Coverage vs. samples",
+            charts.tokens_percentage_per_sample,
+            tokenPercentageChartId
+          )}
+        </section>
+      `;
+
+      mountStatisticsCharts();
+    }
+
+    function openStatisticsPage() {
+      if (!payload) {
+        return;
+      }
+      mainView = "statistics";
+      renderStatisticsPage();
+    }
+
+    function renderFacets() {
+      const rows = payload?.rows || [];
+      const summary = payload?.summary || {};
+      const models = uniqueValues(
+        Object.keys(summary.by_model || {}).length
+          ? Object.keys(summary.by_model)
+          : rows.map((row) => row.model)
+      );
+      const languages = uniqueValues(
+        Object.keys(summary.by_language || {}).length
+          ? Object.keys(summary.by_language)
+          : rows.map((row) => row.target_language || row.language)
+      );
+      renderFacet(els.facetTagList, uniqueValues([...models, ...languages]));
+    }
+
+    function filteredRows() {
+      const rows = payload?.rows || [];
+      let visible = rows;
+      const splits = payload?.splits || {};
+      if (Object.keys(splits).length && selectedSplit) {
+        visible = visible.filter((row) => row.split === selectedSplit);
+      }
+      if (els.hallucinatedOnly.checked) {
+        visible = visible.filter((row) => Boolean(row.hallucinated));
+      } else if (els.passedOnly.checked) {
+        visible = visible.filter((row) => !Boolean(row.hallucinated));
+      }
+      if (searchMatchIds) {
+        visible = visible.filter((row) => searchMatchIds.has(row.row_id));
+      }
+      return visible;
+    }
+
+    function lightRowByKey(key) {
+      return (payload?.rows || []).find((row) => rowKey(row) === key) || null;
+    }
+
+    async function fetchDetailRow(lightRow) {
+      const key = rowKey(lightRow);
+      const cached = detailCache.get(key);
+      if (cached) {
+        return cached;
+      }
+      const datasetId = payload?.id;
+      if (datasetId == null || lightRow.row_id == null) {
+        throw new Error("Missing dataset or row id");
+      }
+      const res = await fetch(
+        `/api/datasets/${encodeURIComponent(datasetId)}/rows/${encodeURIComponent(lightRow.row_id)}`
+      );
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: res.statusText }));
+        throw new Error(err.error || `Failed to load sample (${res.status})`);
+      }
+      const row = await res.json();
+      detailCache.set(key, row);
+      return row;
+    }
+
+    async function runSearch(query) {
+      const datasetId = payload?.id;
+      const requestId = ++searchRequestSeq;
+      const needle = (query || "").trim();
+      if (!datasetId || !needle) {
+        searchMatchIds = null;
+        ensureSelectedVisible();
+        renderList();
+        await renderDetail();
+        return;
+      }
+      try {
+        const res = await fetch(
+          `/api/datasets/${encodeURIComponent(datasetId)}/search?q=${encodeURIComponent(needle)}`
+        );
+        if (!res.ok) {
+          throw new Error(`Search failed (${res.status})`);
+        }
+        const data = await res.json();
+        if (requestId !== searchRequestSeq) {
+          return;
+        }
+        searchMatchIds = new Set(data.row_ids || []);
+      } catch (err) {
+        if (requestId !== searchRequestSeq) {
+          return;
+        }
+        console.error(err);
+        searchMatchIds = new Set();
+      }
+      ensureSelectedVisible();
+      renderList();
+      await renderDetail();
+    }
+
+    function scheduleSearch() {
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+      }
+      const needle = (els.filterSearch.value || "").trim();
+      if (!needle) {
+        searchMatchIds = null;
+        ensureSelectedVisible();
+        renderList();
+        renderDetail();
+        return;
+      }
+      searchTimer = setTimeout(() => {
+        runSearch(els.filterSearch.value);
+      }, 200);
+    }
+
+    function ensureSelectedVisible() {
+      const filtered = filteredRows();
+      if (!filtered.length) {
+        selectedKey = null;
+        return;
+      }
+      if (!filtered.some((row) => rowKey(row) === selectedKey)) {
+        selectedKey = rowKey(filtered[0]);
+      }
+    }
+
+    function renderList() {
+      const rows = filteredRows();
+      if (!rows.length) {
+        const searching = Boolean(els.filterSearch.value.trim());
+        let message = "No samples match the search.";
+        if (els.hallucinatedOnly.checked) {
+          message = searching
+            ? "No failed samples match the search."
+            : "No failed samples in this dataset.";
+        } else if (els.passedOnly.checked) {
+          message = searching
+            ? "No passed samples match the search."
+            : "No passed samples in this dataset.";
+        }
+        els.rowList.innerHTML = `<div class="empty">${esc(message)}</div>`;
+        return;
+      }
+      els.rowList.innerHTML = rows.map((row) => {
+        const metaParts = [
+          `${row.dataset} / ${row.task_id}`,
+          row.model,
+          row.language || row.target_language,
+          ...(row.augmentation_tags || []),
+        ].filter(Boolean);
+        return `
+        <button class="row-item ${selectedKey === rowKey(row) ? "active" : ""}" data-key="${esc(rowKey(row))}">
+          <div class="top">
+            <span>Sample ${esc(row.idx)}</span>
+            ${row.hallucinated ? '<span class="status-pill fail">fail</span>' : ""}
+          </div>
+          <div class="meta">${esc(metaParts.join(" · "))}</div>
+        </button>
+      `;
+      }).join("");
+      for (const btn of els.rowList.querySelectorAll(".row-item")) {
+        btn.addEventListener("click", () => selectSample(btn.dataset.key));
+      }
+    }
+
+    function syncActiveRow() {
+      for (const btn of els.rowList.querySelectorAll(".row-item")) {
+        const active = btn.dataset.key === selectedKey;
+        btn.classList.toggle("active", active);
+        if (active) {
+          btn.setAttribute("aria-current", "true");
+        } else {
+          btn.removeAttribute("aria-current");
+          if (document.activeElement === btn) {
+            btn.blur();
+          }
+        }
+      }
+    }
+
+    function setDetailLoading(loading) {
+      const pane = els.detail.closest(".detail-scroll") || els.detail.parentElement;
+      if (!pane) return;
+      pane.classList.toggle("detail-loading", Boolean(loading));
+    }
+
+    function selectSample(key) {
+      selectedKey = key;
+      mainView = "detail";
+      syncActiveRow();
+      renderDetail();
+    }
+
+    function renderNamedBlockItems(blocks, visibleWhitespaceKeys = []) {
+      return Object.entries(blocks || {}).map(([label, text]) => `
+        <details class="sub-item">
+          <summary>${esc(label)}</summary>
+          <pre>${formatBlockText(label, text, visibleWhitespaceKeys)}</pre>
+        </details>
+      `).join("");
+    }
+
+    function parseIndexedStringMap(value) {
+      if (!value) {
+        return [];
+      }
+      let parsed = value;
+      if (typeof value === "string") {
+        const trimmed = value.trim();
+        if (!trimmed) {
+          return [];
+        }
+        try {
+          parsed = JSON.parse(trimmed);
+        } catch (_) {
+          return [];
+        }
+      }
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return [];
+      }
+      const entries = [];
+      for (const [key, text] of Object.entries(parsed)) {
+        if (text == null) {
+          continue;
+        }
+        const index = Number(key);
+        if (!Number.isInteger(index)) {
+          continue;
+        }
+        entries.push([index, String(text)]);
+      }
+      entries.sort((left, right) => left[0] - right[0]);
+      return entries;
+    }
+
+    function formatIndexedJsonMap(value) {
+      const entries = parseIndexedStringMap(value);
+      if (!entries.length) {
+        if (typeof value === "string") {
+          const trimmed = value.trim();
+          // Backend may send already-pretty-printed maps (unquoted numeric keys).
+          if (trimmed && trimmed !== "{}" && trimmed.startsWith("{") && trimmed.endsWith("}")) {
+            return esc(trimmed);
+          }
+        }
+        return "{}";
+      }
+      const lines = ["{"];
+      entries.forEach(([key, text], index) => {
+        const suffix = index < entries.length - 1 ? "," : "";
+        lines.push(`  ${key}: ${JSON.stringify(text)}${suffix}`);
+      });
+      lines.push("}");
+      return esc(lines.join("\n"));
+    }
+
+    function renderIndexedJsonSubsection(title, value) {
+      return `
+        <details class="sub-item">
+          <summary>${esc(title)}</summary>
+          <pre>${formatIndexedJsonMap(value)}</pre>
+        </details>
+      `;
+    }
+
+    function renderDefectFixesSubsection(row) {
+      return renderIndexedJsonSubsection("Defect fixes", row.defect_fixes);
+    }
+
+    function renderDefectExplanationsSubsection(row) {
+      return renderIndexedJsonSubsection("Defect explanations", row.defect_explanations);
+    }
+
+    function renderAnnotationCard(row) {
+      const visibleWhitespaceKeys = ["Annotated sample"];
+      const items = [
+        renderNamedBlockItems(
+          {
+            "Annotated sample": row.annotated_sample,
+          },
+          visibleWhitespaceKeys
+        ),
+        renderDefectFixesSubsection(row),
+        renderDefectExplanationsSubsection(row),
+        renderNamedBlockItems(
+          {
+            "Fixed sample": row.fixed_sample,
+            "Fixed sample execution": row.fixed_sample_execution,
+            "Review feedback": row.annotation_review_feedback,
+          },
+          visibleWhitespaceKeys
+        ),
+      ].join("");
+      return `
+        <div class="card">
+          <h3>Annotation</h3>
+          ${items}
+        </div>
+      `;
+    }
+
+    function renderNamedBlocks(title, blocks, options = {}) {
+      const visibleWhitespaceKeys = options.visibleWhitespaceKeys || [];
+      const entries = Object.entries(blocks || {});
+      if (!entries.length) {
+        return `
+          <div class="card">
+            <h3>${esc(title)}</h3>
+            <pre>(empty)</pre>
+          </div>
+        `;
+      }
+      if (entries.length === 1) {
+        const [label, text] = entries[0];
+        return `
+          <div class="card">
+            <h3>${esc(title)}</h3>
+            <pre>${formatBlockText(label, text, visibleWhitespaceKeys)}</pre>
+          </div>
+        `;
+      }
+      const items = renderNamedBlockItems(blocks, visibleWhitespaceKeys);
+      return `
+        <div class="card">
+          <h3>${esc(title)}</h3>
+          ${items}
+        </div>
+      `;
+    }
+
+    function renderTranslationPrompts(prompts) {
+      const entries = Object.entries(prompts || {});
+      if (!entries.length) {
+        return `
+          <div class="card">
+            <h3>Translation prompts</h3>
+            <pre>(empty)</pre>
+          </div>
+        `;
+      }
+      const items = entries.map(([label, text]) => `
+        <details class="sub-item">
+          <summary>${esc(label)}</summary>
+          <pre>${esc(text) || "(empty)"}</pre>
+        </details>
+      `).join("");
+      return `
+        <div class="card">
+          <h3>Translation prompts</h3>
+          ${items}
+        </div>
+      `;
+    }
+
+    function resolvePrismLanguage(language) {
+      const key = String(language || "").toLowerCase().trim();
+      const aliases = {
+        golang: "go",
+        py: "python",
+        js: "javascript",
+        ts: "typescript",
+        "c++": "cpp",
+        csharp: "cs",
+        "c#": "cs",
+        rb: "ruby",
+        sh: "bash",
+        shell: "bash",
+        zsh: "bash",
+      };
+      return aliases[key] || key || "plaintext";
+    }
+
+    function buildCharLabelMap(tokens, labels) {
+      const map = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const label = Number(labels[i] || 0);
+        for (let j = 0; j < tokens[i].length; j++) {
+          map.push(label);
+        }
+      }
+      return map;
+    }
+
+    function buildCharTooltipMap(tokens, tooltips) {
+      const map = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const tip = String(tooltips[i] || "");
+        for (let j = 0; j < tokens[i].length; j++) {
+          map.push(tip);
+        }
+      }
+      return map;
+    }
+
+    function buildCharSpanIdMap(tokens, spanIds) {
+      const map = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const spanId = spanIds[i];
+        for (let j = 0; j < tokens[i].length; j++) {
+          map.push(spanId);
+        }
+      }
+      return map;
+    }
+
+    function spanIdAttr(spanId) {
+      if (spanId === null || spanId === undefined || spanId === "") {
+        return "";
+      }
+      return ` data-span-id="${esc(String(spanId))}"`;
+    }
+
+    function clearSpanHover(codeEl) {
+      codeEl.querySelectorAll(".tok.span-active").forEach((el) => {
+        el.classList.remove("span-active");
+      });
+    }
+
+    function mountSpanHoverHighlights(codeEl) {
+      if (codeEl.dataset.spanHoverMounted === "1") {
+        return;
+      }
+      codeEl.dataset.spanHoverMounted = "1";
+      codeEl.addEventListener("mouseover", (event) => {
+        const tok = event.target.closest(".tok[data-span-id]");
+        if (!tok || !codeEl.contains(tok)) {
+          clearSpanHover(codeEl);
+          return;
+        }
+        const spanId = tok.dataset.spanId;
+        if (!spanId) {
+          clearSpanHover(codeEl);
+          return;
+        }
+        clearSpanHover(codeEl);
+        codeEl.querySelectorAll(`.tok[data-span-id="${CSS.escape(spanId)}"]`).forEach((el) => {
+          el.classList.add("span-active");
+        });
+      });
+      codeEl.addEventListener("mouseleave", () => {
+        clearSpanHover(codeEl);
+      });
+    }
+
+    const NEWLINE_GLYPH = "↵";
+    const TAB_GLYPH = "⇥";
+
+    function createWhitespaceGlyph(kind) {
+      const glyph = document.createElement("span");
+      glyph.className = `ws-glyph ws-glyph-${kind}`;
+      glyph.setAttribute("aria-label", kind);
+      glyph.title = kind;
+      glyph.textContent = kind === "tab" ? TAB_GLYPH : NEWLINE_GLYPH;
+      return glyph;
+    }
+
+    function shouldShowNewlineMarker(charOffset, charLabels) {
+      const label = charLabels[charOffset] || 0;
+      if (!label) {
+        return false;
+      }
+      const prevLabel = charOffset > 0 ? (charLabels[charOffset - 1] || 0) : null;
+      return prevLabel !== label;
+    }
+
+    function appendChunkWithWhitespaceMarkers(container, chunk, startOffset, charLabels) {
+      let buffer = "";
+      for (let i = 0; i < chunk.length; i++) {
+        const ch = chunk[i];
+        const globalOffset = startOffset + i;
+        if (ch === "\n") {
+          if (buffer) {
+            container.appendChild(document.createTextNode(buffer));
+            buffer = "";
+          }
+          if (shouldShowNewlineMarker(globalOffset, charLabels)) {
+            container.appendChild(createWhitespaceGlyph("newline"));
+          }
+          container.appendChild(document.createTextNode("\n"));
+        } else if (ch === "\t") {
+          if (buffer) {
+            container.appendChild(document.createTextNode(buffer));
+            buffer = "";
+          }
+          container.appendChild(createWhitespaceGlyph("tab"));
+          container.appendChild(document.createTextNode("\t"));
+        } else if (ch === "\r") {
+          continue;
+        } else {
+          buffer += ch;
+        }
+      }
+      if (buffer) {
+        container.appendChild(document.createTextNode(buffer));
+      }
+    }
+
+    function formatUncertaintyTokenHtml(token, startOffset, charLabels) {
+      const text = String(token);
+      if (!text) {
+        return "";
+      }
+      if (!/[\n\t]/.test(text)) {
+        return esc(text);
+      }
+      let html = "";
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const globalOffset = startOffset + i;
+        if (ch === "\n") {
+          if (shouldShowNewlineMarker(globalOffset, charLabels)) {
+            html += `<span class="ws-glyph ws-glyph-newline" aria-label="newline" title="newline">${NEWLINE_GLYPH}</span>`;
+          }
+          html += "\n";
+        } else if (ch === "\t") {
+          html += `<span class="ws-glyph ws-glyph-tab" aria-label="tab" title="tab">${TAB_GLYPH}</span>\t`;
+        } else if (ch === "\r") {
+          continue;
+        } else {
+          html += esc(ch);
+        }
+      }
+      return html;
+    }
+
+    function renderUncertaintyPlain(codeEl, tokens, labels, tooltips, spanIds) {
+      const charLabels = buildCharLabelMap(tokens, labels);
+      codeEl.className = "uncertainty-code";
+      codeEl.removeAttribute("data-language");
+      let offset = 0;
+      codeEl.innerHTML = tokens.map((token, index) => {
+        const label = Number(labels[index] || 0);
+        const tokenStart = offset;
+        offset += token.length;
+        if (!label) {
+          return esc(token);
+        }
+        const tip = String(tooltips[index] || "");
+        const titleAttr = tip ? ` title="${esc(tip)}"` : "";
+        return `<span class="tok label-${label}"${spanIdAttr(spanIds[index])}${titleAttr}>${formatUncertaintyTokenHtml(token, tokenStart, charLabels)}</span>`;
+      }).join("");
+      mountSpanHoverHighlights(codeEl);
+    }
+
+    function wrapTextNodeWithUncertainty(textNode, startOffset, charLabels, charTooltipMap, charSpanIdMap) {
+      const text = textNode.nodeValue || "";
+      const parent = textNode.parentNode;
+      if (!parent || !text.length) {
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      let i = 0;
+      while (i < text.length) {
+        const label = charLabels[startOffset + i] || 0;
+        const tip = charTooltipMap[startOffset + i] || "";
+        const spanId = charSpanIdMap[startOffset + i];
+        let j = i + 1;
+        while (
+          j < text.length
+          && (charLabels[startOffset + j] || 0) === label
+          && (charTooltipMap[startOffset + j] || "") === tip
+          && charSpanIdMap[startOffset + j] === spanId
+        ) {
+          j++;
+        }
+        const chunk = text.slice(i, j);
+        if (label) {
+          const span = document.createElement("span");
+          span.className = `tok label-${label}`;
+          if (spanId !== null && spanId !== undefined && spanId !== "") {
+            span.dataset.spanId = String(spanId);
+          }
+          if (tip) {
+            span.title = tip;
+          }
+          if (/[\n\t]/.test(chunk)) {
+            appendChunkWithWhitespaceMarkers(span, chunk, startOffset + i, charLabels);
+          } else {
+            span.textContent = chunk;
+          }
+          frag.appendChild(span);
+        } else {
+          frag.appendChild(document.createTextNode(chunk));
+        }
+        i = j;
+      }
+      parent.replaceChild(frag, textNode);
+    }
+
+    function applyUncertaintyHighlights(container, charLabels, charTooltipMap, charSpanIdMap) {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      const segments = [];
+      let offset = 0;
+      let node;
+      while ((node = walker.nextNode())) {
+        const parentTag = node.parentElement?.tagName?.toLowerCase();
+        if (parentTag === "script" || parentTag === "style") {
+          continue;
+        }
+        const len = (node.nodeValue || "").length;
+        segments.push({ node, offset, len });
+        offset += len;
+      }
+      for (const { node, offset: start, len } of segments) {
+        let hasLabel = false;
+        for (let k = 0; k < len; k++) {
+          if (charLabels[start + k]) {
+            hasLabel = true;
+            break;
+          }
+        }
+        if (hasLabel) {
+          wrapTextNodeWithUncertainty(node, start, charLabels, charTooltipMap, charSpanIdMap);
+        }
+      }
+    }
+
+    function highlightUncertaintyCode(codeEl, code, language, charLabels, charTooltipMap, charSpanIdMap) {
+      const lang = resolvePrismLanguage(language);
+      codeEl.className = `uncertainty-code language-${lang}`;
+      codeEl.setAttribute("data-language", lang);
+
+      const applyHighlight = () => {
+        const grammar = Prism.languages[lang];
+        if (!grammar) {
+          codeEl.textContent = code;
+          applyUncertaintyHighlights(codeEl, charLabels, charTooltipMap, charSpanIdMap);
+          mountSpanHoverHighlights(codeEl);
+          return;
+        }
+        try {
+          codeEl.innerHTML = Prism.highlight(code, grammar, lang);
+        } catch (_) {
+          codeEl.textContent = code;
+        }
+        applyUncertaintyHighlights(codeEl, charLabels, charTooltipMap, charSpanIdMap);
+        mountSpanHoverHighlights(codeEl);
+      };
+
+      if (!Prism.languages[lang] && Prism.plugins?.autoloader) {
+        // A missing grammar must still paint the tokens. The autoloader only
+        // calls the success callback when prism-<lang>.min.js loads.
+        Prism.plugins.autoloader.loadLanguages([lang], applyHighlight, applyHighlight);
+      } else {
+        applyHighlight();
+      }
+    }
+
+    function renderUncertaintyCode(codeEl, row) {
+      const fullTokens = row.tokenized_full_sample || row.tokenized_sample || [];
+      const replyTokens = row.tokenized_sample || [];
+      const allLabels = row.uncertainty_labels || [];
+      const promptPrefix = Math.max(0, fullTokens.length - replyTokens.length);
+
+      let tokens, labels;
+      if (showUncertaintyInput) {
+        tokens = fullTokens;
+        labels = allLabels;
+      } else {
+        tokens = replyTokens.length ? replyTokens : fullTokens;
+        labels = allLabels.length > replyTokens.length ? allLabels.slice(promptPrefix) : allLabels;
+      }
+      if (!tokens.length || tokens.length !== labels.length) {
+        return;
+      }
+      const allTooltips = row.token_defect_tooltips || [];
+      const allSpanIds = row.token_defect_span_ids || [];
+      const tooltips = showUncertaintyInput ? allTooltips : allTooltips.slice(promptPrefix);
+      const spanIds = showUncertaintyInput ? allSpanIds : allSpanIds.slice(promptPrefix);
+      const code = String(tokens.join(""));
+      const charLabels = buildCharLabelMap(tokens, labels);
+      const charTooltipMap = buildCharTooltipMap(tokens, tooltips);
+      const charSpanIdMap = buildCharSpanIdMap(tokens, spanIds);
+      const language = row.language || row.target_language || "";
+      delete codeEl.dataset.spanHoverMounted;
+      if (uncertaintySyntaxHighlighting && window.Prism) {
+        highlightUncertaintyCode(codeEl, code, language, charLabels, charTooltipMap, charSpanIdMap);
+      } else {
+        renderUncertaintyPlain(codeEl, tokens, labels, tooltips, spanIds);
+      }
+    }
+
+    function mountUncertaintyLabelCard(row) {
+      const card = els.detail.querySelector(".uncertainty-card");
+      if (!card) {
+        return;
+      }
+      const inputCheckbox = card.querySelector(".uncertainty-input-toggle");
+      const checkbox = card.querySelector(".uncertainty-syntax-toggle");
+      const codeEl = card.querySelector(".uncertainty-code");
+      if (!checkbox || !codeEl) {
+        return;
+      }
+      if (inputCheckbox) {
+        inputCheckbox.checked = showUncertaintyInput;
+        inputCheckbox.onchange = () => {
+          showUncertaintyInput = inputCheckbox.checked;
+          renderUncertaintyCode(codeEl, row);
+        };
+      }
+      checkbox.checked = uncertaintySyntaxHighlighting;
+      checkbox.onchange = () => {
+        uncertaintySyntaxHighlighting = checkbox.checked;
+        renderUncertaintyCode(codeEl, row);
+      };
+      renderUncertaintyCode(codeEl, row);
+    }
+
+    function renderUncertaintyLabels(row) {
+      const tokens = row.tokenized_full_sample || row.tokenized_sample || [];
+      const labels = row.uncertainty_labels || [];
+      if (!tokens.length || tokens.length !== labels.length) {
+        return "";
+      }
+      return `
+        <div class="card uncertainty-card">
+          <h3>Labels</h3>
+          <div class="token-legend">
+            <span class="legend-item"><span class="legend-swatch label-minus-100"></span> prompt (-100)</span>
+            <span class="legend-item"><span class="legend-swatch"></span> no defect (0)</span>
+            <span class="legend-item"><span class="legend-swatch label-1"></span> rewrite (1)</span>
+            <span class="legend-item"><span class="legend-swatch label-2"></span> insert (2)</span>
+            <span class="legend-item"><span class="legend-swatch label-3"></span> remove (3)</span>
+            <div class="legend-controls">
+              <label class="syntax-toggle legend-item">
+                <input type="checkbox" class="uncertainty-input-toggle" />
+                <span>Show input</span>
+              </label>
+              <label class="syntax-toggle legend-item">
+                <input type="checkbox" class="uncertainty-syntax-toggle" checked />
+                <span>Syntax Highlighting</span>
+              </label>
+            </div>
+          </div>
+          <pre class="code-highlight"><code class="uncertainty-code"></code></pre>
+        </div>
+      `;
+    }
+
+    function renderSectionGroup(label, content) {
+      const trimmed = String(content || "").trim();
+      if (!trimmed) return "";
+      return `
+        <section class="section-group">
+          <div class="section-group-label">${esc(label)}</div>
+          ${content}
+        </section>
+      `;
+    }
+
+    function renderSectionDivider() {
+      return '<hr class="section-group-divider" />';
+    }
+
+    function renderSamplingSections(row) {
+      return [
+        renderNamedBlocks("Task", {
+          Original: row.original?.prompt,
+          Translated: row.translated?.prompt,
+        }),
+        renderNamedBlocks("Solution", {
+          Original: row.original?.solution,
+          Translated: row.translated?.solution,
+        }),
+        renderNamedBlocks("Tests", {
+          Original: row.original?.tests,
+          Translated: row.translated?.tests,
+        }),
+        renderNamedBlocks("Sampling prompt", {
+          System: row.sampling_prompt?.system,
+          User: row.sampling_prompt?.user,
+        }),
+        renderNamedBlocks("Model output", {
+          Raw: row.raw_model_output,
+          Final: row.model_output,
+        }),
+        renderNamedBlocks("Execution", {
+          "Model Output tests": row.model_output_execution,
+          "Model Output differential": row.model_differential,
+          "Final correctness": row.final_correctness_status || "(not recorded)",
+          Solution: row.closest_gt_execution,
+          "Solution differential": row.solution_differential,
+        }),
+        renderTranslationPrompts(row.translation_prompts),
+        renderNamedBlocks("Review", {
+          Translation: row.translation_review_feedback,
+          Sampling: row.sampling_review_feedback,
+        }),
+        `
+        <details class="card">
+          <summary>Raw JSON</summary>
+          <pre>${esc(row.raw_json || "(empty)")}</pre>
+        </details>
+        `,
+      ].join("");
+    }
+
+    function renderAnnotationSections(row) {
+      if (!row.annotated_sample) {
+        return "";
+      }
+      return [
+        renderUncertaintyLabels(row),
+        renderAnnotationCard(row),
+        row.question || row.reply || row.full_input
+          ? renderNamedBlocks("Full sequence", {
+              Question: row.question,
+              Reply: row.reply,
+              "Full input": row.full_input,
+            })
+          : "",
+      ].join("");
+    }
+
+    function renderDetailShell(lightRow, bodyHtml) {
+      els.detail.innerHTML = `
+        <div class="detail-header">
+          <h2>Sample ${esc(lightRow.idx)}</h2>
+        </div>
+        <div class="chips">
+          <span class="chip">task <strong>${esc(lightRow.dataset)} / ${esc(lightRow.task_id)}</strong></span>
+          <span class="chip">model <strong>${esc(lightRow.model)}</strong></span>
+          <span class="chip">source <strong>${esc(lightRow.source_language || "unknown")}</strong></span>
+          <span class="chip">language <strong>${esc(lightRow.language || lightRow.target_language)}</strong></span>
+          ${lightRow.split ? `<span class="chip">split <strong>${esc(lightRow.split)}</strong></span>` : ""}
+          ${(lightRow.augmentation_tags || []).map((tag) => `<span class="chip">augmentation <strong>${esc(tag)}</strong></span>`).join("")}
+          ${lightRow.augmentation_parent_idx >= 0 ? `<span class="chip">parent <strong>${esc(lightRow.augmentation_parent_idx)}</strong></span>` : ""}
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    async function renderDetail() {
+      if (mainView === "statistics") {
+        setDetailLoading(false);
+        renderStatisticsPage();
+        return;
+      }
+      const lightRow = selectedKey ? lightRowByKey(selectedKey) : null;
+      if (!lightRow) {
+        setDetailLoading(false);
+        els.detail.innerHTML = '<div class="empty">Select a sample to inspect its contents.</div>';
+        return;
+      }
+      const requestId = ++detailRequestSeq;
+      const cached = detailCache.get(selectedKey);
+      if (!cached) {
+        setDetailLoading(true);
+        renderDetailShell(lightRow, '<div class="empty">Loading sample…</div>');
+      } else {
+        setDetailLoading(false);
+      }
+      try {
+        const row = cached || await fetchDetailRow(lightRow);
+        if (requestId !== detailRequestSeq || selectedKey !== rowKey(lightRow)) {
+          return;
+        }
+        const samplingSections = renderSamplingSections(row);
+        const annotationSections = renderAnnotationSections(row);
+        const sectionDivider = samplingSections && annotationSections
+          ? renderSectionDivider()
+          : "";
+        renderDetailShell(
+          lightRow,
+          [
+            renderSectionGroup("Annotation", annotationSections),
+            sectionDivider,
+            renderSectionGroup("Sampling", samplingSections),
+          ].join("")
+        );
+        mountUncertaintyLabelCard(row);
+      } catch (err) {
+        if (requestId !== detailRequestSeq) {
+          return;
+        }
+        renderDetailShell(
+          lightRow,
+          `<div class="error">${esc(err.message || "Failed to load sample")}</div>`
+        );
+      } finally {
+        if (requestId === detailRequestSeq) {
+          setDetailLoading(false);
+        }
+      }
+    }
+
+    els.showStatisticsBtn.addEventListener("click", () => openStatisticsPage());
+    els.datasetSelect.addEventListener("change", () => {
+      const datasetId = els.datasetSelect.value;
+      if (!datasetId) {
+        clearDatasetView();
+        return;
+      }
+      loadDataset(datasetId);
+    });
+    els.splitSelect.addEventListener("change", () => {
+      selectedSplit = els.splitSelect.value;
+      ensureSelectedVisible();
+      renderList();
+      if (mainView === "statistics") {
+        renderStatisticsPage();
+      } else {
+        renderDetail();
+      }
+    });
+    function onOutcomeFilterChange(source) {
+      if (source === els.hallucinatedOnly && els.hallucinatedOnly.checked) {
+        els.passedOnly.checked = false;
+      } else if (source === els.passedOnly && els.passedOnly.checked) {
+        els.hallucinatedOnly.checked = false;
+      }
+      ensureSelectedVisible();
+      renderList();
+      renderDetail();
+    }
+    els.hallucinatedOnly.addEventListener("change", () => {
+      onOutcomeFilterChange(els.hallucinatedOnly);
+    });
+    els.passedOnly.addEventListener("change", () => {
+      onOutcomeFilterChange(els.passedOnly);
+    });
+    els.filterSearch.addEventListener("input", () => {
+      scheduleSearch();
+    });
+
+    setUiLocked(true, "Scanning datasets…");
+    loadCatalog().catch((err) => {
+      setUiLocked(false);
+      els.datasetSelect.innerHTML = '<option value="">Failed to load datasets</option>';
+      els.datasetSelect.disabled = false;
+      els.detail.innerHTML = `<div class="error">${esc(err.message)}</div>`;
+    });
+  </script>
+</body>
+</html>

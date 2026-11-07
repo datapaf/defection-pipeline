@@ -1,0 +1,25 @@
+.DS_Store
+.idea/
+.vscode/
+.pytest_cache/
+.coverage
+/dsc_go-20260820-150543.txt
+/.ipynb_checkpoints
+/artifacts/.ipynb_checkpoints
+/artifacts/workspace/
+/configs/.ipynb_checkpoints
+/datasets
+/src/defection/__pycache__/
+/defection_agents/__pycache__/
+/defection_agents.egg-info/
+**/__pycache__/
+*.pyc
+*.ps1
+artifacts/
+
+
+# OpenAI credentials — never commit real keys
+/secrets/openai_api_key
+/secrets/*.key
+.env
+.env.*

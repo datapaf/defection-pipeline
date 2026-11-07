@@ -1,0 +1,242 @@
+output_dataset: artifacts/runs/dsc_racket_v1
+k_samples: 5
+allow_partial_samples: true
+execution_timeout: 120
+workspace: artifacts/workspace
+
+agent_retries:
+  translation_max_retries: 10
+  adapter_max_retries: 6
+  sampling_max_retries: 10
+
+execution:
+  backend: docker
+  image: defection-runner:latest
+  memory: 1g
+  cpus: "1"
+  network: none
+
+differential_testing:
+  enabled: true
+  seed: 0
+  max_generated_cases: 20
+  case_timeout_seconds: 5
+
+# Generic execution contract. Nothing in Python selects Racket explicitly.
+target_runtime:
+  solution_filename: solution.rkt
+  test_filename: tests.rkt
+  adapter_filename: adapter.rkt
+  command: 'racket "{test_path}"'
+  case_command: 'racket "{adapter_path}" "{input_path}" "{output_path}"'
+  signature_pattern: '(?m)^\(define\s+\([^\)\n]+\)'
+
+# Evaluated candidates come from the remote Ollama server.
+ollama:
+  host: http://127.0.0.1:11434
+  auto_pull: false
+  timeout_seconds: 600
+  pull_timeout_seconds: 7200
+
+# Translator remains on the existing GPT-OSS OpenAI-compatible endpoint.
+openai:
+  base_url: http://127.0.0.1:8000/v1
+  api_key_path: secrets/openai_api_key
+  timeout_seconds: 600
+  reasoning_effort: low
+  include_reasoning: false
+
+# Independent reviewer endpoint. Confirm its exact model id with /v1/models.
+reviewer_openai:
+  base_url: http://127.0.0.1:8001/v1
+  api_key: EMPTY
+  timeout_seconds: 600
+  reasoning_effort: low
+  include_reasoning: false
+
+target_language: racket
+
+prompt_translation:
+  enabled: true
+  translate_solutions: true
+  model: gpt-oss-120b
+  reviewer_model: google/gemma-4-31B-it
+  temperature: 0.0
+  max_tokens: 10000
+  cache_path: artifacts/prompt_translations_racket.json
+  enforce_translation: false
+  static_test_audit_enabled: false
+  system: >
+    You are an expert software engineer who faithfully translates coding
+    benchmarks between programming languages without changing their semantics.
+  prompt_instructions: |
+    Rewrite the coding task below from {source_language} into {target_language}.
+
+    Output ONLY these sections, without markdown fences or commentary:
+
+    TASK FORMULATION
+    <the original natural-language task, unchanged>
+
+    EXAMPLES
+    <all original examples expressed in the target language; omit if absent>
+
+    FUNCTION SIGNATURE
+    <the exact target-language function definition header>
+
+    Keep the original entry-point name exactly. Do not solve the task. Do not
+    add, remove, or reinterpret requirements or examples.
+    The exact required identifier is `{entry_point}`. Never replace underscores
+    with hyphens or otherwise normalize this identifier.
+  solution_instructions: |
+    Translate the reference solution below from {source_language} into {target_language}.
+
+    Return ONLY a complete executable module. It must start with #lang racket,
+    define the exact identifier `{entry_point}`, and export that exact identifier
+    using provide so a separate test module can require it. Never replace
+    underscores with hyphens. Preserve the
+    algorithm, input/output behavior, edge cases, and errors. Do not include
+    tests, demonstrations, markdown fences, comments, or commentary. Use only
+    bindings available in the standard Racket installation and do not redefine
+    standard library functions. Do not require unsafe or optional packages.
+    Preserve Python oracle-visible ordering exactly: do not sort, convert to a
+    set/hash, or otherwise reorder list/string results unless the original
+    reference solution does so. When translating regular expressions, use
+    Racket-supported regexp syntax; do not copy unsupported inline flags such
+    as Python's (?i) directly into a byte regexp.
+
+    Original prompt:
+    {prompt}
+
+    Reference solution:
+    {solution}
+  test_instructions: |
+    Translate the tests below from {source_language} into {target_language}.
+
+    Return ONLY a complete executable test module. It must start with
+    #lang racket, require rackunit and "solution.rkt", and execute all checks
+    when run with `racket tests.rkt`. Preserve every original input and expected
+    result exactly. Do not add, remove, weaken, merge, or reinterpret cases.
+    Tests must be deterministic and use no clock, randomness, environment,
+    filesystem, subprocesses, or network.
+    Do not print, serialize, write JSON, report results, read/write files, or
+    add any side effect beyond executing the translated assertions/checks.
+    Preserve order-sensitive expected values exactly. Do not replace list
+    equality with set/hash equality unless the original expected result is
+    explicitly unordered.
+
+    Entry point: {entry_point}
+
+    Call the exact identifier `{entry_point}` in every check. Never replace
+    underscores with hyphens and never introduce an alias with another spelling.
+
+    Original prompt:
+    {prompt}
+
+    Original tests:
+    {tests}
+  adapter_instructions: |
+    Create a {target_language} JSON adapter for differential testing of the
+    function `{entry_point}` implemented in "{solution_filename}".
+
+    Return ONLY the complete adapter source for "{adapter_filename}". Do not
+    copy or reimplement the solution: import the separate solution module and
+    call its exported entry point.
+
+    The exported entry point is exactly `{entry_point}`. Call that identifier
+    verbatim; never replace underscores with hyphens or guess another spelling.
+
+    At runtime the adapter receives two command-line arguments: input JSON path
+    and output JSON path. Input is an array of cases; each case is an array of
+    positional arguments. For every case call the function with those arguments
+    and write an output JSON array of the same length. Each item must be:
+    {{"status":"pass","value":<JSON value>,"error":"","args_after":<arguments after call>}}
+    or, after a caught runtime exception:
+    {{"status":"error","value":null,"error":"<message>","args_after":<arguments after call>}}.
+
+    Preserve JSON booleans, numbers, strings, lists, objects and null without
+    inventing task-specific conversions. Write no stdout commentary, tests,
+    markdown fences, comments, or alternative implementation. Read both paths
+    directly from current-command-line-arguments. Do not use a command-line form
+    that rejects positional arguments. Require only `json` and
+    "{solution_filename}"; do not require `racket/exception` or optional modules.
+    In Racket, require the `json` collection exactly; do not require
+    `racket/json`. Treat JSON arrays robustly whether the reader represents
+    them as lists or vectors, and convert them to positional argument lists
+    before applying the entry point.
+    Decode the shared protocol marker
+    {{"__defection_complex__":[real,imag]}} into a Racket complex number with
+    `make-rectangular`. Apply this recursively inside arrays and objects before
+    calling the entry point. When a result or mutated argument contains a Racket
+    complex number, encode it back to the same marker with `real-part` and
+    `imag-part`, again recursively inside arrays and objects.
+    The output file must contain valid JSON data structures only. Convert
+    target-language collection types into JSON arrays/objects, use JSON null for
+    absent error/value fields, and return args_after as the original positional
+    arguments after the call.
+    If the target runtime produces numeric values that its JSON writer rejects
+    (for example exact rationals/fractions/decimals/integer subtypes), convert
+    them to finite JSON numbers when that preserves the Python oracle-visible
+    value; otherwise catch the case and emit a JSON error record instead of
+    crashing or writing partial JSON.
+    Preserve absent/optional results as JSON null when the Python oracle expects
+    None/null. Do not convert an absence sentinel into an empty array, empty
+    object, empty string, or false boolean; only encode a real boolean result
+    as JSON false.
+    Follow the JSON writer API exactly: open the provided output JSON path as
+    an output port when required, pass that port to the writer, and do not pass
+    the result array where an output port belongs. Do not write the result JSON
+    to stdout.
+    Preserve JSON array element order exactly. Do not sort result arrays or
+    convert ordered lists through sets/hashes unless the called function itself
+    returned an unordered mapping.
+
+    Task for context:
+    {prompt}
+
+datasets:
+  - name: humaneval
+    source: humaneval
+    task_type: cg
+    prompt:
+      mode: chat
+      system: >
+        You are an expert {language} programmer. Return only a complete module
+        implementing the requested function. Do not include tests or explanations.
+      prefix: |
+        Implement the following task in {language}. Keep the required function
+        name and signature exactly. Return a complete module beginning with
+        #lang racket and export the requested function with provide.
+      suffix: |
+        Required function signature:
+
+        {meta[fn_signature]}
+
+        Return only code. Do not include tests, examples, main/demo code,
+        markdown fences, comments, or explanations.
+  - name: mbpp
+    source: mbpp
+    task_type: cg
+    prompt:
+      mode: chat
+      system: >
+        You are an expert {language} programmer. Return only a complete module
+        implementing the requested function. Do not include tests or explanations.
+      prefix: |
+        Implement the following task in {language}. Keep the required function
+        name and signature exactly. Return a complete module beginning with
+        #lang racket and export the requested function with provide.
+      suffix: |
+        Required function signature:
+
+        {meta[fn_signature]}
+
+        Return only code. Do not include tests, examples, main/demo code,
+        markdown fences, comments, or explanations.
+
+eval_models:
+  - name: deepseek-coder-1.3b
+    model: deepseek-coder:1.3b
+    backend: ollama
+    host: http://127.0.0.1:11434
+    max_tokens: 5000
+    temperature: 0.9

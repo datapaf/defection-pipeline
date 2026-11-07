@@ -1,0 +1,10 @@
+services:
+  runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: defection-runner:latest
+    # The pipeline launches ephemeral `docker run` containers; this service is
+    # only used to build/tag the image via `docker compose build`.
+    profiles: ["build"]
+    command: ["python", "--version"]

@@ -1,0 +1,160 @@
+output_dataset: artifacts/data/qwen35_2b_python
+k_samples: 5
+execution_timeout: 120
+workspace: artifacts/workspace
+
+agent_retries:
+  translation_max_retries: 10
+  sampling_max_retries: 10
+
+execution:
+  backend: docker
+  image: defection-runner:latest
+  memory: 1g
+  cpus: "1"
+  network: none
+
+ollama:
+  host: http://127.0.0.1:11434
+  auto_pull: true
+  timeout_seconds: 600
+  pull_timeout_seconds: 7200
+
+openai:
+  base_url: http://127.0.0.1:8000/v1
+  api_key_path: secrets/openai_api_key
+  timeout_seconds: 600
+  reasoning_effort: low
+  include_reasoning: false
+
+target_language: python
+
+prompt_translation:
+  enabled: true
+  translate_solutions: true
+  model: gpt-oss-120b
+  temperature: 0.0
+  max_tokens: 10000
+  cache_path: artifacts/cache/prompt_translations.json
+  enforce_translation: false
+  static_test_audit_enabled: false
+  system: >
+    You are an expert software engineer who translates coding-benchmark
+    prompts between programming languages while preserving problem semantics.
+  prompt_instructions: |
+    Rewrite the coding task below from {source_language} into {target_language}.
+
+    Output ONLY the translated prompt using this exact section layout.
+    Omit any section that would be empty (do not print its header).
+
+    TASK FORMULATION
+    <natural-language problem statement>
+
+    EXAMPLES
+    <examples rewritten into idiomatic {target_language}>
+
+    FUNCTION SIGNATURE
+    <idiomatic {target_language} function signature(s) to implement>
+
+    Rules:
+    - TASK FORMULATION must keep the original natural-language wording unchanged
+      (copy it; do not paraphrase, shorten, or expand). Exclude source-language code
+      stubs, imports, type annotations, and doctest/assert lines from this section;
+      those belong in EXAMPLES / FUNCTION SIGNATURE when present.
+    - EXAMPLES must rewrite every original example/doctest/assert into idiomatic
+      {target_language} call/result form. If the original has no examples, omit the
+      EXAMPLES section entirely.
+    - FUNCTION SIGNATURE must give the idiomatic {target_language} signature(s) for
+      the function(s) the model should implement. If no entry point can be inferred,
+      omit the FUNCTION SIGNATURE section entirely.
+    - Do not solve the problem. Do not include implementations.
+    - Do not use markdown fences or any commentary outside the sections.
+    - Section headers must appear exactly as: TASK FORMULATION, EXAMPLES,
+      FUNCTION SIGNATURE (when the section is included).
+    - Separate consecutive sections with a single blank line.
+  solution_instructions: |
+    Translate the reference solution below from {source_language} into {target_language}.
+
+    Requirements:
+    - Preserve the algorithm and behavior.
+    - Produce a complete, idiomatic {target_language} implementation.
+    - Output ONLY the translated code. No markdown fences, no commentary.
+
+    Original prompt (for context):
+    {prompt}
+
+    Reference solution:
+    {solution}
+  test_instructions: |
+    Translate the unit tests / assertions below from {source_language} into {target_language}.
+
+    Requirements:
+    - Preserve every test case and expected outcome.
+    - Rewrite calls, types, and assertions into idiomatic {target_language}.
+    - Keep the same coverage; do not add or remove cases.
+    - Output ONLY the translated tests. No markdown fences, no commentary.
+
+    Function / entry point (if known): {entry_point}
+
+    Original prompt (for context):
+    {prompt}
+
+    Tests:
+    {tests}
+
+datasets:
+  - name: humaneval
+    source: humaneval
+    task_type: cg
+    prompt:
+      mode: chat
+      system: >
+        You are an expert {language} programmer. Implement the requested
+        function so the solution is complete and runnable. You may define
+        helper functions if needed. Do NOT include explanations, 
+        main/demo drivers, tests, or comments of any kind.
+      prefix: |
+        Read the task below and implement the requested function in {language} programming language.
+        Produce a complete runnable solution. Helper functions are allowed
+        when useful. Do not add comments.
+      suffix: |
+        Function signature to implement:
+
+        {meta[fn_signature]}
+
+        Implement this function fully (signature + body). 
+        Use this exact singature for the implementation.
+        You may include helper functions required by the implementation.
+        Do not add main/demo drivers, tests, or comments.
+  - name: mbpp
+    source: mbpp
+    task_type: cg
+    prompt:
+      mode: chat
+      system: >
+        You are an expert {language} programmer. Implement the requested
+        function so the solution is complete and runnable. You may define
+        helper functions if needed. Do NOT include explanations, 
+        main/demo drivers, tests, or comments of any kind.
+      prefix: >
+        Read the task below and implement the requested function in {language} programming language.
+        Produce a complete runnable solution. Helper functions are allowed
+        when useful. Do not add comments.
+      suffix: |
+        Function signature to implement:
+
+        {meta[fn_signature]}
+
+        Implement this function fully (signature + body). 
+        Use this exact singature for the implementation.
+        You may include helper functions required by the implementation.
+        Do not add main/demo drivers, tests, or comments.
+
+eval_models:
+  - name: Qwen/Qwen3.5-2B
+    model: qwen3.5:2b
+    backend: ollama
+    max_tokens: 5000
+    temperature: 0.9
+    extra:
+      think: false

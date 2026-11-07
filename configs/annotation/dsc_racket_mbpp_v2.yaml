@@ -1,0 +1,54 @@
+input_dataset: artifacts/data/dsc_racket_mbpp_v2
+output_dataset: artifacts/data/dsc_racket_mbpp_v2-annotated
+fixed_sample_cache_path: artifacts/cache/fixed_samples_racket_mbpp_v2_final_status_gates.json
+n_workers: 5
+failed_only: false
+
+disable_normalization: true
+
+agent_retries:
+  fix_max_retries: 5
+  span_max_retries: 20
+  explanation_max_retries: 10
+
+execution:
+  execution_timeout: 120
+  workspace: artifacts/workspace
+  backend: docker
+  image: defection-runner:latest
+  memory: 1g
+  cpus: "1"
+  network: none
+
+llms:
+  gpt:
+    llm_model: gpt-oss-120b
+    max_tokens: 10000
+    openai:
+      base_url: http://127.0.0.1:8000/v1
+      api_key_path: secrets/openai_api_key
+      timeout_seconds: 600
+      reasoning_effort: low
+      include_reasoning: false
+    agents:
+      - fix_producer
+      - model_output_cleaner
+      - fixed_sample_cleaner
+      - span_producer
+      - explanation_producer
+
+  gemma:
+    llm_model: google/gemma-4-31B-it
+    max_tokens: 10000
+    openai:
+      base_url: http://127.0.0.1:8001/v1
+      api_key_path: secrets/openai_api_key
+      timeout_seconds: 600
+      reasoning_effort: ""
+      include_reasoning: false
+    agents:
+      - fix_reviewer
+      - model_output_clean_reviewer
+      - fixed_sample_clean_reviewer
+      - span_reviewer
+      - explanation_reviewer

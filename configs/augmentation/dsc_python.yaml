@@ -1,0 +1,11 @@
+input_dataset: artifacts/data/deepseek-coder-1.3b/python/annotated
+# Defaults to the sibling "augmented" directory when omitted.
+output_dataset: artifacts/data/deepseek-coder-1.3b/python/augmented
+seed: 0
+augment_flawed: false
+
+stages:
+  fixed: true
+  obfuscation: true
+  commentary: true
+  junk: true

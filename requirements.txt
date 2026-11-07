@@ -1,0 +1,11 @@
+# Use with: conda activate agentic-defection
+#           pip install -r requirements.txt
+
+crewai>=0.80.0
+crewai-tools>=0.14.0
+openai>=1.40.0
+PyYAML>=6.0
+pydantic>=2.7
+datasets>=3.0.0
+matplotlib>=3.8.0
+evalplus

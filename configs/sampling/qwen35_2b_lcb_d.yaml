@@ -1,0 +1,179 @@
+output_dataset: artifacts/data/qwen3.5-2b/lcb_d
+k_samples: 5
+allow_partial_samples: true
+execution_timeout: 120
+workspace: artifacts/workspace
+
+agent_retries:
+  translation_max_retries: 3
+  adapter_max_retries: 6
+  sampling_max_retries: 10
+
+execution:
+  backend: docker
+  image: defection-runner:latest
+  memory: 1g
+  cpus: "1"
+  network: none
+
+differential_testing:
+  enabled: true
+  seed: 0
+  max_generated_cases: 20
+  case_timeout_seconds: 5
+
+target_runtime:
+  solution_filename: solution.d
+  test_filename: tests.d
+  adapter_filename: adapter.d
+  adapter_template_path: configs/adapters/d_adapter.d
+  command: 'dmd -of="{workdir}/candidate" "{solution_path}" "{test_path}" && "{workdir}/candidate"'
+  case_command: 'dmd -of="{workdir}/adapter_bin" "{solution_path}" "{adapter_path}" && "{workdir}/adapter_bin" "{input_path}" "{output_path}"'
+  signature_pattern: '(?m)^(?:[\w.\[\]]+\s+)+[A-Za-z_]\w*\s*\([^;{]*\)\s*$'
+
+ollama:
+  host: http://127.0.0.1:11434
+  auto_pull: true
+  timeout_seconds: 600
+  pull_timeout_seconds: 7200
+
+openai:
+  base_url: http://127.0.0.1:8000/v1
+  api_key_path: secrets/openai_api_key
+  timeout_seconds: 600
+  reasoning_effort: low
+  include_reasoning: false
+
+reviewer_openai:
+  base_url: http://127.0.0.1:8001/v1
+  api_key: EMPTY
+  timeout_seconds: 600
+  reasoning_effort: low
+  include_reasoning: false
+
+target_language: d
+
+prompt_translation:
+  enabled: true
+  translate_solutions: true
+  model: gpt-oss-120b
+  reviewer_model: google/gemma-4-31B-it
+  temperature: 0.0
+  max_tokens: 10000
+  cache_path: artifacts/cache/prompt_translations_qwen_lcb_d.json
+  enforce_translation: false
+  static_test_audit_enabled: false
+  system: >
+    You are an expert software engineer who faithfully translates coding
+    benchmarks between programming languages without changing their semantics.
+  prompt_instructions: |
+    Rewrite the coding task below from {source_language} into {target_language}.
+
+    Output ONLY these sections, without markdown fences or commentary:
+
+    TASK FORMULATION
+    <the original natural-language task, unchanged>
+
+    EXAMPLES
+    <all original examples expressed as D assert statements; omit if absent>
+
+    FUNCTION SIGNATURE
+    <the exact D function signature, ending with a semicolon>
+
+    Keep the original entry-point name exactly. Do not solve the task. Do not
+    add, remove, or reinterpret requirements or examples.
+    The exact required identifier is `{entry_point}`.
+  solution_instructions: |
+    Translate the reference solution below from {source_language} into {target_language}.
+
+    Return ONLY a complete D module. It must start with `module solution;`,
+    define the exact identifier `{entry_point}`, and must not contain `main`.
+    Preserve the algorithm, input/output behavior, edge cases, and errors.
+    Do not include tests, demonstrations, markdown fences, comments, or commentary.
+    Use only the D standard library. Do not sort, convert to a set, or otherwise
+    reorder results unless the original reference solution does so.
+
+    Original prompt:
+    {prompt}
+
+    Reference solution:
+    {solution}
+  test_instructions: |
+    Translate the tests below from {source_language} into {target_language}.
+
+    Return ONLY a complete D test module. It must start with `module tests;`,
+    `import solution;`, define `void main()`, and execute every check with
+    `assert` when compiled together with solution.d. Preserve every original
+    input and expected result exactly. Do not add, remove, weaken, merge, or
+    reinterpret cases. Tests must be deterministic and use no clock, randomness,
+    environment, filesystem, subprocesses, or network.
+    Call the exact identifier `{entry_point}` in every check.
+
+    Entry point: {entry_point}
+
+    Original prompt:
+    {prompt}
+
+    Original tests:
+    {tests}
+  adapter_instructions: |
+    Create a {target_language} JSON adapter for differential testing of the
+    function `{entry_point}` implemented in "{solution_filename}".
+
+    Return ONLY the complete adapter source for "{adapter_filename}". It must
+    start with `module adapter;`, import the solution module, and must not
+    reimplement the solution. Call the exact identifier `{entry_point}`.
+
+    At runtime the adapter receives two command-line arguments: input JSON path
+    and output JSON path. Input is an array of cases; each case is an array of
+    positional arguments. For every case call the function with those arguments
+    and write an output JSON array of the same length. Each item must be:
+    {{"status":"pass","value":<JSON value>,"error":"","args_after":<arguments after call>}}
+    or, after a caught runtime exception:
+    {{"status":"error","value":null,"error":"<message>","args_after":<arguments after call>}}.
+
+    Use only Phobos (`std.json`, `std.file`, `std.stdio`, `std.conv`,
+    `std.exception`). Write no stdout commentary, tests, markdown fences, or
+    comments. Read both paths from the command line. Preserve JSON booleans,
+    numbers, strings, arrays, objects, and null. Convert D arrays and
+    associative arrays to JSON arrays and objects. Use JSON null for absent
+    values. Return args_after as the original positional arguments after the
+    call. Preserve array order. If a numeric value cannot be represented as a
+    finite JSON number, emit a JSON error record for that case instead of
+    crashing.
+
+    Task for context:
+    {prompt}
+
+datasets:
+  - name: livecodebench
+    source: jsonl
+    path: artifacts/datasets/livecodebench_functional_release_v6.jsonl
+    language: python
+    task_type: cg
+    prompt:
+      mode: chat
+      system: >
+        You are an expert D programmer. Return only a complete D module
+        implementing the requested function. Do not include tests or explanations.
+      prefix: |
+        Implement the following task in D. Keep the required function name and
+        signature exactly. Return a complete D module beginning with
+        `module solution;`. Do not include a main function.
+      suffix: |
+        Required function signature:
+
+        {meta[fn_signature]}
+
+        Return only code. Do not include tests, examples, main/demo code,
+        markdown fences, comments, or explanations.
+
+eval_models:
+  - name: Qwen/Qwen3.5-2B
+    model: Qwen/Qwen3.5-2B
+    backend: openai
+    host: http://127.0.0.1:8001/v1
+    max_tokens: 5000
+    temperature: 0.9
+    extra:
+      think: false
