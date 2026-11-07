@@ -1,0 +1,60 @@
+{
+  "language": "racket",
+  "model": "qwen3.5-27b-fp8",
+  "tasks": 542,
+  "collected_tasks": 485,
+  "excluded_tasks": 57,
+  "sample_rows": 2422,
+  "placeholder_rows": 57,
+  "rows": 2479,
+  "final_correctness": {
+    "pass": 950,
+    "fail": 1450,
+    "timeout": 22
+  },
+  "by_dataset": {
+    "humaneval": {
+      "tasks": 164,
+      "collected_tasks": 156,
+      "excluded_tasks": 8,
+      "sample_rows": 777,
+      "final_correctness": {
+        "pass": 296,
+        "fail": 475,
+        "timeout": 6
+      }
+    },
+    "mbpp": {
+      "tasks": 378,
+      "collected_tasks": 329,
+      "excluded_tasks": 49,
+      "sample_rows": 1645,
+      "final_correctness": {
+        "pass": 654,
+        "fail": 975,
+        "timeout": 16
+      }
+    }
+  },
+  "annotation_quality": {
+    "rows": 2479,
+    "approved": 2269,
+    "not_approved": 153,
+    "flawed": 5
+  },
+  "source_sample_sha256": "42512e2cda9eb72ef8f4da161c21b2594889e1199b919dc6df16f16d150be565",
+  "source_revision": "60dc371bc4cc03467fb065c7bba823221c8f437a",
+  "tokenizer_revision": "97f5941bf617e31c5e237364a8602ce3f03a551a",
+  "producer": "gpt-oss-120b",
+  "reviewer": "google/gemma-4-31B-it",
+  "explanations_generated": false,
+  "original_fields_unchanged": true,
+  "identity": "annotation_source_id",
+  "warnings_in_nonapproved_rows": {},
+  "rejection_reasons": {
+    "review_rejected": 148,
+    "other_flawed": 5
+  },
+  "sha256": "105953d139528c00ee3687b99e39b915705117af2df291ac497d066487d89bb3",
+  "bytes": 3647799
+}

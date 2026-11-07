@@ -8,7 +8,7 @@
 /artifacts/.ipynb_checkpoints
 /artifacts/workspace/
 /configs/.ipynb_checkpoints
-/datasets
+# /datasets
 /src/defection/__pycache__/
 /defection_agents/__pycache__/
 /defection_agents.egg-info/

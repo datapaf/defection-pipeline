@@ -1,0 +1,63 @@
+{
+  "language": "python",
+  "model": "Qwen/Qwen3.5-2B",
+  "tasks": 542,
+  "collected_tasks": 535,
+  "excluded_tasks": 7,
+  "sample_rows": 2658,
+  "placeholder_rows": 7,
+  "rows": 2665,
+  "final_correctness": {
+    "fail": 2024,
+    "pass": 603,
+    "timeout": 31
+  },
+  "by_dataset": {
+    "humaneval": {
+      "tasks": 164,
+      "collected_tasks": 163,
+      "excluded_tasks": 1,
+      "sample_rows": 801,
+      "final_correctness": {
+        "fail": 637,
+        "pass": 154,
+        "timeout": 10
+      }
+    },
+    "mbpp": {
+      "tasks": 378,
+      "collected_tasks": 372,
+      "excluded_tasks": 6,
+      "sample_rows": 1857,
+      "final_correctness": {
+        "fail": 1387,
+        "pass": 449,
+        "timeout": 21
+      }
+    }
+  },
+  "annotation_quality": {
+    "approved": 2625,
+    "not_approved": 33,
+    "flawed": 1,
+    "recovered": 23,
+    "approved_positive": 603,
+    "approved_negative": 2022
+  },
+  "source_sample_sha256": "a77807f2c6a66833bd6d7e5200865c8c387264a48fca91eeea3680e71eac7df2",
+  "source_revision": "0febcd489f645640bc5f3e107a7061a0d5264f1f",
+  "source_annotation_files_sha256": {
+    "dataset_info.json": "cff6057fa2d61b070f4c9cd39758403ad6eb7d0f0fbaf60c1d5af09286cecaa4",
+    "state.json": "2b83f1d43d0f4395063a21f050f3041cdea2edf331a27b843bb3127c554c48a8",
+    "data-00000-of-00001.arrow": "f883fa36a040c8be9d610e8f34b27f14700ae30d0325552c4021d37e1fa403d8"
+  },
+  "tokenizer_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "producer": "gpt-oss-120b",
+  "reviewer": "google/gemma-4-31B-it",
+  "explanations_generated": false,
+  "original_fields_unchanged": true,
+  "approved_baseline_unchanged": true,
+  "warnings_in_nonapproved_rows": {},
+  "sha256": "0032f7c574620f731f83d5b7ac2a395a7e1728d9c046cf535890a42259bffe72",
+  "bytes": 4334950
+}

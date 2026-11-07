@@ -1,0 +1,64 @@
+{
+  "language": "go",
+  "model": "gpt-oss-120b",
+  "tasks": 542,
+  "collected_tasks": 501,
+  "excluded_tasks": 41,
+  "sample_rows": 2505,
+  "placeholder_rows": 41,
+  "rows": 2546,
+  "final_correctness": {
+    "pass": 1474,
+    "fail": 1030,
+    "timeout": 1
+  },
+  "by_dataset": {
+    "humaneval": {
+      "tasks": 164,
+      "collected_tasks": 160,
+      "excluded_tasks": 4,
+      "sample_rows": 800,
+      "final_correctness": {
+        "pass": 485,
+        "fail": 315
+      }
+    },
+    "mbpp": {
+      "tasks": 378,
+      "collected_tasks": 341,
+      "excluded_tasks": 37,
+      "sample_rows": 1705,
+      "final_correctness": {
+        "fail": 715,
+        "pass": 989,
+        "timeout": 1
+      }
+    }
+  },
+  "annotation_quality": {
+    "approved": 2396,
+    "not_approved": 109,
+    "flawed": 10
+  },
+  "source_sample_sha256": "0f9619dbd9257493086b2a7e416ab2c96d9f5d8af409fe75291c29ed64fa9dd9",
+  "source_revision": "1d61a959c7dc55be4ce01995cd0500bf18bc2169",
+  "source_annotation_files_sha256": {
+    "dataset_info.json": "f544d4c86b205fd70226bb49719f446a17e9aaa2122b0b45fae9acb10f12c3a3",
+    "annotated.xlsx": "03d6bd14e8e746d0099519d12fbc25b85a3cbaf621bfdb413d704b849fcb2428",
+    "state.json": "7bedea5505ea0632160e0acb4153b04d24f99ceab337cac2e7d3a42f66031832",
+    "data-00000-of-00001.arrow": "8c6327dc4f15efe82ec427356859376283c2dedf4bff82dcc36bc02eebdc138d"
+  },
+  "tokenizer_revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "producer": "gpt-oss-120b",
+  "reviewer": "google/gemma-4-31B-it",
+  "explanations_generated": false,
+  "original_fields_unchanged": true,
+  "identity": "annotation_source_id",
+  "legacy_validation": {
+    "candidates": 1599,
+    "preserved": 1599,
+    "rejected": {}
+  },
+  "sha256": "04bb360786a49cb42ffc5b2b688e016b5c3e9479fc2ef641e3a7a2b2093f8dae",
+  "bytes": 2882497
+}

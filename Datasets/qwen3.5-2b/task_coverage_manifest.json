@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "repo": "qwen3.5-2b",
+  "parent_revision": "0febcd489f645640bc5f3e107a7061a0d5264f1f",
+  "source_tasks": 542,
+  "source_manifest_sha256": "ca30721ad6967f2e77e4cd66a57b397794fdd4aa15d23810d41e752cad961d01",
+  "files": {
+    "d/samples/train.parquet": {
+      "before_sha256": "3f40d255038e355dea0708cb317f11fb711bb50d8c3a28055763f47fa7ccd4db",
+      "sha256": "ed270c6db0661fc82040b924cba17dd84204a32175cfe3e9b2477a73a26d303c",
+      "bytes": 2735454,
+      "original_fields_unchanged": true,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 450,
+        "excluded_tasks": 92,
+        "sample_rows": 2116,
+        "placeholder_rows": 92,
+        "rows": 2208,
+        "final_correctness": {
+          "fail": 2077,
+          "pass": 38,
+          "timeout": 1
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 140,
+            "excluded_tasks": 24,
+            "sample_rows": 663,
+            "final_correctness": {
+              "fail": 653,
+              "pass": 10
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 310,
+            "excluded_tasks": 68,
+            "sample_rows": 1453,
+            "final_correctness": {
+              "fail": 1424,
+              "timeout": 1,
+              "pass": 28
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "REQUIRED_CASE_MISMATCH": 40,
+        "TRANSLATION_NOT_APPROVED": 52
+      }
+    },
+    "python/samples/train.parquet": {
+      "before_sha256": "bbf65640352d0752558d75770db8d719edbc7a06c352fa4686559e130ccefb10",
+      "sha256": "a77807f2c6a66833bd6d7e5200865c8c387264a48fca91eeea3680e71eac7df2",
+      "bytes": 1533280,
+      "original_fields_unchanged": true,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 535,
+        "excluded_tasks": 7,
+        "sample_rows": 2658,
+        "placeholder_rows": 7,
+        "rows": 2665,
+        "final_correctness": {
+          "fail": 2024,
+          "pass": 603,
+          "timeout": 31
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 163,
+            "excluded_tasks": 1,
+            "sample_rows": 801,
+            "final_correctness": {
+              "fail": 637,
+              "pass": 154,
+              "timeout": 10
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 372,
+            "excluded_tasks": 6,
+            "sample_rows": 1857,
+            "final_correctness": {
+              "fail": 1387,
+              "pass": 449,
+              "timeout": 21
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 7
+      }
+    },
+    "racket/samples/train.parquet": {
+      "before_sha256": "d442b96cd8cb99f4a1e8fe81b16210ad9724e0324648871cfee12e332adb82a4",
+      "sha256": "8ec299df6f88c65c887eb324b49abe3577d5a84a05be2369705154debc0eed51",
+      "bytes": 2191364,
+      "original_fields_unchanged": true,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 494,
+        "excluded_tasks": 48,
+        "sample_rows": 2459,
+        "placeholder_rows": 48,
+        "rows": 2507,
+        "final_correctness": {
+          "fail": 2392,
+          "pass": 64,
+          "timeout": 3
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 158,
+            "excluded_tasks": 6,
+            "sample_rows": 784,
+            "final_correctness": {
+              "fail": 765,
+              "pass": 16,
+              "timeout": 3
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 336,
+            "excluded_tasks": 42,
+            "sample_rows": 1675,
+            "final_correctness": {
+              "fail": 1627,
+              "pass": 48
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 45,
+        "UNHANDLED_TASK_ERROR": 2,
+        "REQUIRED_CASE_MISMATCH": 1
+      }
+    },
+    "go/samples/train.parquet": {
+      "before_sha256": "8c564e88c27811af16e84cbf11145c8cd490de273d332a6ee4404aa2bfd36b31",
+      "sha256": "6d0c71d32bb6e8bc66869980648f8e6d6766cdd7c8bd3935173d19e3f7a60e8a",
+      "bytes": 1830485,
+      "original_fields_unchanged": true,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 362,
+        "excluded_tasks": 180,
+        "sample_rows": 1602,
+        "placeholder_rows": 180,
+        "rows": 1782,
+        "final_correctness": {
+          "fail": 1330,
+          "pass": 259,
+          "timeout": 13
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 151,
+            "excluded_tasks": 13,
+            "sample_rows": 645,
+            "final_correctness": {
+              "fail": 564,
+              "pass": 76,
+              "timeout": 5
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 211,
+            "excluded_tasks": 167,
+            "sample_rows": 957,
+            "final_correctness": {
+              "fail": 766,
+              "pass": 183,
+              "timeout": 8
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "REQUIRED_CASE_MISMATCH": 53,
+        "TRANSLATION_NOT_APPROVED": 126,
+        "UNHANDLED_TASK_ERROR": 1
+      }
+    },
+    "go/annotated/train.parquet": {
+      "before_sha256": "6eda7f884028582ff7b526d84d74893d23645ac0825a1945647f4b51a9290e13",
+      "sha256": "6eda7f884028582ff7b526d84d74893d23645ac0825a1945647f4b51a9290e13",
+      "bytes": 4334356,
+      "original_fields_unchanged": true,
+      "created_with_full_coverage": true,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 362,
+        "excluded_tasks": 180,
+        "sample_rows": 1602,
+        "placeholder_rows": 180,
+        "rows": 1782,
+        "final_correctness": {
+          "fail": 1330,
+          "pass": 259,
+          "timeout": 13
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 151,
+            "excluded_tasks": 13,
+            "sample_rows": 645,
+            "final_correctness": {
+              "fail": 564,
+              "pass": 76,
+              "timeout": 5
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 211,
+            "excluded_tasks": 167,
+            "sample_rows": 957,
+            "final_correctness": {
+              "fail": 766,
+              "pass": 183,
+              "timeout": 8
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "REQUIRED_CASE_MISMATCH": 53,
+        "TRANSLATION_NOT_APPROVED": 126,
+        "UNHANDLED_TASK_ERROR": 1
+      },
+      "source_sample_sha256": "6d0c71d32bb6e8bc66869980648f8e6d6766cdd7c8bd3935173d19e3f7a60e8a",
+      "annotation_quality": {
+        "approved": 1583,
+        "not_approved": 19,
+        "flawed": 1,
+        "recovered": 23,
+        "approved_positive": 259,
+        "approved_negative": 1324
+      }
+    },
+    "python/annotated/train.parquet": {
+      "before_sha256": "0032f7c574620f731f83d5b7ac2a395a7e1728d9c046cf535890a42259bffe72",
+      "sha256": "0032f7c574620f731f83d5b7ac2a395a7e1728d9c046cf535890a42259bffe72",
+      "bytes": 4334950,
+      "original_fields_unchanged": true,
+      "created_with_full_coverage": true,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 535,
+        "excluded_tasks": 7,
+        "sample_rows": 2658,
+        "placeholder_rows": 7,
+        "rows": 2665,
+        "final_correctness": {
+          "fail": 2024,
+          "pass": 603,
+          "timeout": 31
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 163,
+            "excluded_tasks": 1,
+            "sample_rows": 801,
+            "final_correctness": {
+              "fail": 637,
+              "pass": 154,
+              "timeout": 10
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 372,
+            "excluded_tasks": 6,
+            "sample_rows": 1857,
+            "final_correctness": {
+              "fail": 1387,
+              "pass": 449,
+              "timeout": 21
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 7
+      },
+      "source_sample_sha256": "a77807f2c6a66833bd6d7e5200865c8c387264a48fca91eeea3680e71eac7df2",
+      "annotation_quality": {
+        "approved": 2625,
+        "not_approved": 33,
+        "flawed": 1,
+        "recovered": 23,
+        "approved_positive": 603,
+        "approved_negative": 2022
+      }
+    },
+    "racket/annotated/train.parquet": {
+      "before_sha256": "20c4fa177ad4ecad275caf3af6dd4cd2e06031e8f8e688acad403e9dab64814c",
+      "sha256": "20c4fa177ad4ecad275caf3af6dd4cd2e06031e8f8e688acad403e9dab64814c",
+      "bytes": 5527405,
+      "original_fields_unchanged": true,
+      "created_with_full_coverage": true,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 494,
+        "excluded_tasks": 48,
+        "sample_rows": 2459,
+        "placeholder_rows": 48,
+        "rows": 2507,
+        "final_correctness": {
+          "fail": 2392,
+          "pass": 64,
+          "timeout": 3
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 158,
+            "excluded_tasks": 6,
+            "sample_rows": 784,
+            "final_correctness": {
+              "fail": 765,
+              "pass": 16,
+              "timeout": 3
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 336,
+            "excluded_tasks": 42,
+            "sample_rows": 1675,
+            "final_correctness": {
+              "fail": 1627,
+              "pass": 48
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 45,
+        "UNHANDLED_TASK_ERROR": 2,
+        "REQUIRED_CASE_MISMATCH": 1
+      },
+      "source_sample_sha256": "8ec299df6f88c65c887eb324b49abe3577d5a84a05be2369705154debc0eed51",
+      "annotation_quality": {
+        "approved": 2411,
+        "not_approved": 48,
+        "flawed": 4,
+        "recovered": 69,
+        "approved_positive": 64,
+        "approved_negative": 2347
+      }
+    },
+    "d/annotated/train.parquet": {
+      "before_sha256": "62deae70f8bcaf6763145b28eb16a8bdbd8dbaacbfb07e99b3e59ebb16132e25",
+      "sha256": "62deae70f8bcaf6763145b28eb16a8bdbd8dbaacbfb07e99b3e59ebb16132e25",
+      "bytes": 6109322,
+      "original_fields_unchanged": true,
+      "created_with_full_coverage": true,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 450,
+        "excluded_tasks": 92,
+        "sample_rows": 2116,
+        "placeholder_rows": 92,
+        "rows": 2208,
+        "final_correctness": {
+          "fail": 2077,
+          "pass": 38,
+          "timeout": 1
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 140,
+            "excluded_tasks": 24,
+            "sample_rows": 663,
+            "final_correctness": {
+              "fail": 653,
+              "pass": 10
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 310,
+            "excluded_tasks": 68,
+            "sample_rows": 1453,
+            "final_correctness": {
+              "fail": 1424,
+              "timeout": 1,
+              "pass": 28
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "REQUIRED_CASE_MISMATCH": 40,
+        "TRANSLATION_NOT_APPROVED": 52
+      },
+      "source_sample_sha256": "ed270c6db0661fc82040b924cba17dd84204a32175cfe3e9b2477a73a26d303c",
+      "annotation_quality": {
+        "approved": 2044,
+        "not_approved": 72,
+        "flawed": 1,
+        "recovered": 34,
+        "approved_positive": 38,
+        "approved_negative": 2006
+      }
+    }
+  }
+}

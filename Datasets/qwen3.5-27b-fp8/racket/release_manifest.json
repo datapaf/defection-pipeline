@@ -1,0 +1,137 @@
+{
+  "model": "Qwen/Qwen3.5-27B-FP8",
+  "tasks": 542,
+  "collected_tasks": 485,
+  "excluded_tasks": 57,
+  "sample_rows": 2422,
+  "placeholder_rows": 57,
+  "rows": 2479,
+  "final_correctness": {
+    "pass": 950,
+    "fail": 1450,
+    "timeout": 22
+  },
+  "by_dataset": {
+    "humaneval": {
+      "tasks": 164,
+      "collected_tasks": 156,
+      "excluded_tasks": 8,
+      "sample_rows": 777,
+      "final_correctness": {
+        "pass": 296,
+        "fail": 475,
+        "timeout": 6
+      }
+    },
+    "mbpp": {
+      "tasks": 378,
+      "collected_tasks": 329,
+      "excluded_tasks": 49,
+      "sample_rows": 1645,
+      "final_correctness": {
+        "pass": 654,
+        "fail": 975,
+        "timeout": 16
+      }
+    }
+  },
+  "bytes": 1263408,
+  "sha256": "42512e2cda9eb72ef8f4da161c21b2594889e1199b919dc6df16f16d150be565",
+  "recovered_policy_indices": [
+    1015
+  ],
+  "source_files_sha256": {
+    "dataset_info.json": "051ba9faeb966227212c08a82812d3bcc021453b1e85a1b2252afc7f021f9481",
+    "state.json": "4fa8ff4a02734f2de385934fd8836e34dbacfd2ed5a718a2e4f17a18a0c5b3a4",
+    "data-00000-of-00001.arrow": "7a39e6bf7d6f164b8d6001c350d19012c001f273d1a3a82ec1d02acdd9461bc5"
+  },
+  "recovered_helper_indices": [
+    425,
+    428,
+    427,
+    426,
+    424,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251,
+    1277,
+    1442,
+    1443,
+    2092,
+    2093,
+    1445,
+    2094,
+    2096,
+    2095,
+    2362,
+    2363,
+    2365,
+    2364,
+    2366
+  ],
+  "helper_audit_sha256": "59cfeb05f763a57e1e08e573107c9e191c3e457ae41d1650ee2e2a0b532bfab3",
+  "quarantined_source_indices": [
+    912,
+    913,
+    914,
+    915,
+    916
+  ],
+  "quarantined_tasks": [
+    "mbpp/137"
+  ],
+  "original_sample_rows": 2427,
+  "aggregate_audit": {
+    "rows": 2427,
+    "reference_controls": 486,
+    "reference_statuses": {
+      "pass": 486
+    },
+    "candidate_statuses": {
+      "pass": 1168,
+      "fail": 1255,
+      "timeout": 4
+    },
+    "failure_kinds": {
+      "pass": 1168,
+      "assertion_failure": 538,
+      "candidate_compile_or_name_error": 568,
+      "runtime_or_other_failure": 118,
+      "test_harness_unbound_identifier": 31,
+      "timeout": 4
+    },
+    "reference_failures": [],
+    "status_changes": [],
+    "lost_passes": [],
+    "potential_recoveries": [],
+    "model_calls": 0,
+    "dataset_modified": false
+  },
+  "differential_ledger_audit": {
+    "rows": 2427,
+    "matched": 2427,
+    "aggregate_pass_final_negative": 243,
+    "upstream_policy_negative_indices": [
+      1015,
+      1988,
+      1987
+    ],
+    "negative_failure_reasons": {
+      "VALUE_OR_MUTATION_MISMATCH": 6442,
+      "TARGET_CANDIDATE_TIMEOUT": 60,
+      "TARGET_CANDIDATE_SUITE_BUDGET_EXHAUSTED": 1658,
+      "TARGET_CANDIDATE_EXECUTION_ERROR": 768
+    },
+    "source_modified": false,
+    "model_calls": 0
+  },
+  "policy_audit_sha256": "5f9c294f3558fbf0454cef5110bece1fdbd8b69d74291d14edc67941efaad729",
+  "annotated": false,
+  "normalized_duplicate_rows": 305,
+  "per_task_sample_counts": {
+    "5": 482,
+    "4": 3
+  }
+}

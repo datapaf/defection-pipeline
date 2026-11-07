@@ -1,0 +1,77 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "rows": 2665,
+  "tasks": 542,
+  "source_tasks": 542,
+  "sha256": "a77807f2c6a66833bd6d7e5200865c8c387264a48fca91eeea3680e71eac7df2",
+  "bytes": 1533280,
+  "final_correctness": {
+    "fail": 2024,
+    "pass": 603,
+    "timeout": 31
+  },
+  "rows_by_dataset": {
+    "humaneval": 801,
+    "mbpp": 1857
+  },
+  "normalized_duplicate_rows": 121,
+  "source_sha256": "ca49196c701ee0ac3c16b3bc1469c62c849032b5e97a5ff40aa24b6e61b03b6c",
+  "evidence_sha256": "5121e1a9cc8cfb2cdfb91c4ca856e2059e59930c953fd2f12a593e2d8054cbe7",
+  "revalidated_samples": 822,
+  "selected_samples": 822,
+  "unresolved_indices": [],
+  "unresolved_tasks": [],
+  "recovered_indices": [
+    832,
+    2169
+  ],
+  "revoked_original_pass_indices": [
+    780,
+    965,
+    2341
+  ],
+  "earlier_import_repair_index": 1332,
+  "annotated": false,
+  "pending_recheck": {
+    "rows": 24,
+    "statuses": {
+      "fail": 22,
+      "unverified": 1,
+      "timeout": 1
+    },
+    "elapsed_seconds": 22.91045078681782,
+    "evidence_sha256": "fcd4dbacc98b9294928ba9374024077bb3393bf33a88fa5dc0cf37fa45c59e38"
+  },
+  "previous_release_sha256": "1b1b038f6a446d366f534ad9cc9c57ad79b7494aa4e933ebb3fc3eb61d83414d",
+  "oracle_policy_resolution": {
+    "idx": 1055,
+    "dataset": "mbpp",
+    "task_id": "2",
+    "status": "pass",
+    "policy": "evalplus.MBPP_OUTPUT_SET_EQ_TASKS",
+    "evalplus_version": "0.3.1",
+    "policy_source_sha256": "92b126b907ee493121b55de06f6a34058b6e18adc8cf1c48737eedcd83f24cdd",
+    "source_sha256": "1b1b038f6a446d366f534ad9cc9c57ad79b7494aa4e933ebb3fc3eb61d83414d",
+    "original_code_sha256": "1d3c96f5d1f6cfed4f22458d33450197021303bfb41122963d2b512c212541ec",
+    "original_tests_sha256": "697a0bcdb1e75e80567f5ead8f0f85ef848086727074a11d1025009f5e4f3a94",
+    "cases_per_seed": 111,
+    "origins": {
+      "original": 3,
+      "evalplus_plus": 108
+    },
+    "seeds": [
+      0,
+      1,
+      42
+    ],
+    "full_suite_checked": true,
+    "raw_answers_unchanged": true,
+    "elapsed_seconds": 11.766910552978516
+  },
+  "sample_rows": 2658,
+  "placeholder_rows": 7,
+  "collected_tasks": 535,
+  "excluded_tasks": 7,
+  "pre_completion_sha256": "bbf65640352d0752558d75770db8d719edbc7a06c352fa4686559e130ccefb10",
+  "task_coverage_manifest": "task_coverage_manifest.json"
+}

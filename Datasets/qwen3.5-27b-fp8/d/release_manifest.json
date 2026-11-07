@@ -1,0 +1,122 @@
+{
+  "tasks": 542,
+  "collected_tasks": 426,
+  "excluded_tasks": 116,
+  "sample_rows": 2119,
+  "placeholder_rows": 116,
+  "rows": 2235,
+  "final_correctness": {
+    "fail": 1341,
+    "pass": 776,
+    "timeout": 2
+  },
+  "by_dataset": {
+    "humaneval": {
+      "tasks": 164,
+      "collected_tasks": 126,
+      "excluded_tasks": 38,
+      "sample_rows": 628,
+      "final_correctness": {
+        "fail": 411,
+        "pass": 216,
+        "timeout": 1
+      }
+    },
+    "mbpp": {
+      "tasks": 378,
+      "collected_tasks": 300,
+      "excluded_tasks": 78,
+      "sample_rows": 1491,
+      "final_correctness": {
+        "fail": 930,
+        "pass": 560,
+        "timeout": 1
+      }
+    }
+  },
+  "model": "Qwen/Qwen3.5-27B-FP8",
+  "bytes": 1079752,
+  "sha256": "db0f0a5bbd90a488d89efbc0cd997cb2d22a551b1b004370a8533c63962b737e",
+  "source_files_sha256": {
+    "dataset_info.json": "061cfa344ff7dd18c92d9b10c1c3abaad90ca7f3b0255b837222e7f180258a28",
+    "state.json": "15486e6bd62c4f4101ba161176a75e36b2e986c582ed712b7386146838a2d7d7",
+    "data-00000-of-00001.arrow": "58d020588a596c6b92f650994a8294ed61de9ffaeb237e36281a111b6c1a0674"
+  },
+  "aggregate_audit": {
+    "rows": 2119,
+    "reference_controls": 426,
+    "reference_statuses": {
+      "pass": 426
+    },
+    "candidate_statuses": {
+      "pass": 923,
+      "fail": 1195,
+      "timeout": 1
+    },
+    "failure_kinds": {
+      "pass": 923,
+      "runtime_or_other_failure": 1195,
+      "timeout": 1
+    },
+    "reference_failures": [],
+    "status_changes": [],
+    "lost_passes": [],
+    "potential_recoveries": [],
+    "model_calls": 0,
+    "dataset_modified": false
+  },
+  "differential_ledger": {
+    "rows": 2119,
+    "matched": 2119,
+    "aggregate_pass_final_negative": 147,
+    "upstream_policy_negative_indices": [],
+    "negative_failure_reasons": {
+      "TARGET_CANDIDATE_EXECUTION_ERROR": 6292,
+      "VALUE_OR_MUTATION_MISMATCH": 1589,
+      "TARGET_CANDIDATE_TIMEOUT": 3
+    },
+    "source_modified": false,
+    "model_calls": 0
+  },
+  "fresh_negative_recheck": {
+    "selected_rows": 147,
+    "checked_rows": 143,
+    "statuses": {
+      "fail": 142,
+      "timeout": 1
+    },
+    "errors": [
+      {
+        "task": "mbpp/559",
+        "error": "Reference adapter unavailable: {\"version\":1,\"value\":[\"list\",[[\"dict\",[[[\"str\",\"status\"],[\"str\",\"error\"]],[[\"str\",\"value\"],[\"none\",null]],[[\"str\",\"error\"],[\"str\",\"core.exception.ArrayIndexError@/workspace/artifacts/reports/qwen27_go_d_release_v1/d/differential/workspace/mbpp_559/protocol_differential_34wkitj_/solution.d(11): index [10] is out of bounds for array of length 10\\n----------------\\n??:? onArrayIndexError [0x7f78b68dd39d]\\n??:? _d_arraybounds_index [0x7f78b68dd9bd]\\n??:? [0x5978289fc698]\\n??:? [0x5978289fba18]\\n??:? void rt.dmain2._d_run_main2(char[][], ulong, extern (C) int function(char[][])*).runAll() [0x7f78b6914b7b]\\n??:? _d_run_main2 [0x7f78b6914995]\\n??:? _d_run_main [0x7f78b69147ed]\\n??:? [0x5978289fc7d1]\\n??:? [0x7f78b6651249]\\n??:? __libc_start_main [0x7f78b6651304]\\n??:? [0x5978289fb450]\"]],[[\"str\",\"error_code\"],[\"str\",\"TARGET_ADAPTER_EXECUTION_ERROR\"]],[[\"str\",\"process_returncode\"],[\"int\",\"1\"]]]]]]}"
+      }
+    ],
+    "recovered": [],
+    "revoked": [],
+    "model_calls": 0,
+    "elapsed_seconds": 193.90890728030354,
+    "negative_only": true
+  },
+  "recovered_indices": [],
+  "annotated": false,
+  "counterexample_recheck_sha256": "67edce433ce2633f67861f487a4980db34ca37af883f778063ff1aab8d458895",
+  "counterexample_confirmed_indices": [
+    1379,
+    1380,
+    1381,
+    1383
+  ],
+  "normalized_duplicate_rows": 185,
+  "per_task_sample_counts": {
+    "5": 415,
+    "4": 11
+  },
+  "service_metadata_normalization": {
+    "parent_revision": "7fcbb26ca865ae1a24cb74d47a4aa785a0e513a0",
+    "before_sha256": "725b5aef6f1cd62d08f56d14717d409904238db5a2d4296e1e1989bcc30c5bbd",
+    "sha256": "db0f0a5bbd90a488d89efbc0cd997cb2d22a551b1b004370a8533c63962b737e",
+    "bytes": 1079752,
+    "changed_exclusion_stage_rows": 116,
+    "real_samples_and_annotations_unchanged": true
+  }
+}

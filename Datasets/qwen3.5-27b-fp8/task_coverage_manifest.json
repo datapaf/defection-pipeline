@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "source_tasks": 542,
+  "files": {
+    "python/samples/train.parquet": {
+      "sha256": "32e7373b368e0ba16f2984f565bb08994bf575797cb4e1a2f6ca85954f3d5f6a",
+      "bytes": 977841,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 534,
+        "excluded_tasks": 8,
+        "sample_rows": 2667,
+        "placeholder_rows": 8,
+        "rows": 2675,
+        "final_correctness": {
+          "pass": 1616,
+          "fail": 1045,
+          "timeout": 6
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 163,
+            "excluded_tasks": 1,
+            "sample_rows": 814,
+            "final_correctness": {
+              "pass": 568,
+              "fail": 245,
+              "timeout": 1
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 371,
+            "excluded_tasks": 7,
+            "sample_rows": 1853,
+            "final_correctness": {
+              "fail": 800,
+              "pass": 1048,
+              "timeout": 5
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 7,
+        "REQUIRED_CASE_MISMATCH": 1
+      }
+    },
+    "racket/samples/train.parquet": {
+      "sha256": "42512e2cda9eb72ef8f4da161c21b2594889e1199b919dc6df16f16d150be565",
+      "bytes": 1263408,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 485,
+        "excluded_tasks": 57,
+        "sample_rows": 2422,
+        "placeholder_rows": 57,
+        "rows": 2479,
+        "final_correctness": {
+          "pass": 950,
+          "fail": 1450,
+          "timeout": 22
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 156,
+            "excluded_tasks": 8,
+            "sample_rows": 777,
+            "final_correctness": {
+              "pass": 296,
+              "fail": 475,
+              "timeout": 6
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 329,
+            "excluded_tasks": 49,
+            "sample_rows": 1645,
+            "final_correctness": {
+              "pass": 654,
+              "fail": 975,
+              "timeout": 16
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 49,
+        "REQUIRED_CASE_MISMATCH": 7,
+        "REFERENCE_ADAPTER_REPLAY_UNAVAILABLE": 1
+      }
+    },
+    "go/samples/train.parquet": {
+      "sha256": "f72566876f5ff9f05aa64d0158ada135d7949b65beee61ca188160a060d75b85",
+      "bytes": 1299443,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 364,
+        "excluded_tasks": 178,
+        "sample_rows": 1788,
+        "placeholder_rows": 178,
+        "rows": 1966,
+        "final_correctness": {
+          "pass": 1128,
+          "fail": 652,
+          "timeout": 8
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 152,
+            "excluded_tasks": 12,
+            "sample_rows": 746,
+            "final_correctness": {
+              "pass": 483,
+              "fail": 262,
+              "timeout": 1
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 212,
+            "excluded_tasks": 166,
+            "sample_rows": 1042,
+            "final_correctness": {
+              "pass": 645,
+              "fail": 390,
+              "timeout": 7
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "REQUIRED_CASE_MISMATCH": 52,
+        "TRANSLATION_NOT_APPROVED": 124,
+        "UNHANDLED_TASK_ERROR": 1,
+        "INVALID_DATASET_ROWS": 1
+      }
+    },
+    "d/samples/train.parquet": {
+      "sha256": "db0f0a5bbd90a488d89efbc0cd997cb2d22a551b1b004370a8533c63962b737e",
+      "bytes": 1079752,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 426,
+        "excluded_tasks": 116,
+        "sample_rows": 2119,
+        "placeholder_rows": 116,
+        "rows": 2235,
+        "final_correctness": {
+          "fail": 1341,
+          "pass": 776,
+          "timeout": 2
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 126,
+            "excluded_tasks": 38,
+            "sample_rows": 628,
+            "final_correctness": {
+              "fail": 411,
+              "pass": 216,
+              "timeout": 1
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 300,
+            "excluded_tasks": 78,
+            "sample_rows": 1491,
+            "final_correctness": {
+              "fail": 930,
+              "pass": 560,
+              "timeout": 1
+            }
+          }
+        }
+      },
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 75,
+        "REQUIRED_CASE_MISMATCH": 41
+      }
+    },
+    "go/annotated/train.parquet": {
+      "sha256": "99240ea8b0b3036f321afbcc3c3ad195f9549052f70edd21dfff2e91f4d16863",
+      "bytes": 2984874,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 364,
+        "excluded_tasks": 178,
+        "sample_rows": 1788,
+        "placeholder_rows": 178,
+        "rows": 1966,
+        "final_correctness": {
+          "pass": 1128,
+          "fail": 652,
+          "timeout": 8
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 152,
+            "excluded_tasks": 12,
+            "sample_rows": 746,
+            "final_correctness": {
+              "pass": 483,
+              "fail": 262,
+              "timeout": 1
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 212,
+            "excluded_tasks": 166,
+            "sample_rows": 1042,
+            "final_correctness": {
+              "pass": 645,
+              "fail": 390,
+              "timeout": 7
+            }
+          }
+        }
+      },
+      "source_sample_sha256": "f72566876f5ff9f05aa64d0158ada135d7949b65beee61ca188160a060d75b85",
+      "annotation_quality": {
+        "rows": 1966,
+        "approved": 1716,
+        "not_approved": 72,
+        "flawed": 1
+      },
+      "original_fields_unchanged": true,
+      "exclusion_reasons": {
+        "REQUIRED_CASE_MISMATCH": 52,
+        "TRANSLATION_NOT_APPROVED": 124,
+        "UNHANDLED_TASK_ERROR": 1,
+        "INVALID_DATASET_ROWS": 1
+      }
+    },
+    "d/annotated/train.parquet": {
+      "sha256": "4c5e118d701637edfea019a3025cd9f83e55f7cf5cc687fabb141bd8a0612cfa",
+      "bytes": 2975114,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 426,
+        "excluded_tasks": 116,
+        "sample_rows": 2119,
+        "placeholder_rows": 116,
+        "rows": 2235,
+        "final_correctness": {
+          "fail": 1341,
+          "pass": 776,
+          "timeout": 2
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 126,
+            "excluded_tasks": 38,
+            "sample_rows": 628,
+            "final_correctness": {
+              "fail": 411,
+              "pass": 216,
+              "timeout": 1
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 300,
+            "excluded_tasks": 78,
+            "sample_rows": 1491,
+            "final_correctness": {
+              "fail": 930,
+              "pass": 560,
+              "timeout": 1
+            }
+          }
+        }
+      },
+      "source_sample_sha256": "db0f0a5bbd90a488d89efbc0cd997cb2d22a551b1b004370a8533c63962b737e",
+      "annotation_quality": {
+        "rows": 2235,
+        "approved": 1997,
+        "not_approved": 122,
+        "flawed": 4
+      },
+      "original_fields_unchanged": true,
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 75,
+        "REQUIRED_CASE_MISMATCH": 41
+      }
+    },
+    "python/annotated/train.parquet": {
+      "sha256": "f3de94575a940f584f48e7aa460149cb9aedc07fe4dbd1b655b7b5abe114d5aa",
+      "bytes": 2739457,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 534,
+        "excluded_tasks": 8,
+        "sample_rows": 2667,
+        "placeholder_rows": 8,
+        "rows": 2675,
+        "final_correctness": {
+          "pass": 1616,
+          "fail": 1045,
+          "timeout": 6
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 163,
+            "excluded_tasks": 1,
+            "sample_rows": 814,
+            "final_correctness": {
+              "pass": 568,
+              "fail": 245,
+              "timeout": 1
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 371,
+            "excluded_tasks": 7,
+            "sample_rows": 1853,
+            "final_correctness": {
+              "fail": 800,
+              "pass": 1048,
+              "timeout": 5
+            }
+          }
+        }
+      },
+      "source_sample_sha256": "32e7373b368e0ba16f2984f565bb08994bf575797cb4e1a2f6ca85954f3d5f6a",
+      "annotation_quality": {
+        "rows": 2675,
+        "approved": 2563,
+        "not_approved": 104,
+        "flawed": 4
+      },
+      "original_fields_unchanged": true,
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 7,
+        "REQUIRED_CASE_MISMATCH": 1
+      }
+    },
+    "racket/annotated/train.parquet": {
+      "sha256": "105953d139528c00ee3687b99e39b915705117af2df291ac497d066487d89bb3",
+      "bytes": 3647799,
+      "statistics": {
+        "tasks": 542,
+        "collected_tasks": 485,
+        "excluded_tasks": 57,
+        "sample_rows": 2422,
+        "placeholder_rows": 57,
+        "rows": 2479,
+        "final_correctness": {
+          "pass": 950,
+          "fail": 1450,
+          "timeout": 22
+        },
+        "by_dataset": {
+          "humaneval": {
+            "tasks": 164,
+            "collected_tasks": 156,
+            "excluded_tasks": 8,
+            "sample_rows": 777,
+            "final_correctness": {
+              "pass": 296,
+              "fail": 475,
+              "timeout": 6
+            }
+          },
+          "mbpp": {
+            "tasks": 378,
+            "collected_tasks": 329,
+            "excluded_tasks": 49,
+            "sample_rows": 1645,
+            "final_correctness": {
+              "pass": 654,
+              "fail": 975,
+              "timeout": 16
+            }
+          }
+        }
+      },
+      "source_sample_sha256": "42512e2cda9eb72ef8f4da161c21b2594889e1199b919dc6df16f16d150be565",
+      "annotation_quality": {
+        "rows": 2479,
+        "approved": 2269,
+        "not_approved": 153,
+        "flawed": 5
+      },
+      "original_fields_unchanged": true,
+      "exclusion_reasons": {
+        "TRANSLATION_NOT_APPROVED": 49,
+        "REQUIRED_CASE_MISMATCH": 7,
+        "REFERENCE_ADAPTER_REPLAY_UNAVAILABLE": 1
+      }
+    }
+  },
+  "coverage_normalization_parent_revision": "7fcbb26ca865ae1a24cb74d47a4aa785a0e513a0"
+}

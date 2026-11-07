@@ -1,0 +1,266 @@
+{
+  "generator_model": "deepseek-coder-1.3b",
+  "annotated": true,
+  "files": [
+    {
+      "path": "python/samples/train.parquet",
+      "rows": 2678,
+      "tasks": 542,
+      "bytes": 1530022,
+      "sha256": "7b8031985d0dc399c50149e574db3cf443458cc477b902241061d14db4c68f31",
+      "final_correctness": {
+        "fail": 1726,
+        "pass": 922,
+        "timeout": 22
+      },
+      "models": [
+        "deepseek-coder-1.3b"
+      ],
+      "sample_rows": 2670,
+      "placeholder_rows": 8,
+      "collected_tasks": 534,
+      "excluded_tasks": 8,
+      "pre_completion_sha256": "a4f5235ae5f9ae45c1be1dd50aaf78ed6a903c88b677c551ebdc6d52efc8ff02"
+    },
+    {
+      "path": "racket/samples/train.parquet",
+      "rows": 2440,
+      "tasks": 542,
+      "bytes": 1303806,
+      "sha256": "09967654bf2c706e6aaf7f980ae851bee02a40a8af15ef4c1479ede63a521789",
+      "final_correctness": {
+        "fail": 2167,
+        "pass": 206
+      },
+      "models": [
+        "deepseek-coder-1.3b"
+      ],
+      "export_normalized_rows": 206,
+      "sample_rows": 2373,
+      "placeholder_rows": 67,
+      "collected_tasks": 475,
+      "excluded_tasks": 67,
+      "pre_completion_sha256": "8552c4333bfa29b5674ab7caa05e7e5cdff4c0e8524220f57d8e5bc6435781fc"
+    },
+    {
+      "path": "racket/annotated/train.parquet",
+      "rows": 2440,
+      "tasks": 542,
+      "bytes": 3811904,
+      "sha256": "80575761ef8c5882660f2051c7853a0ab22c367c464a8adf0ccab74b5bb4b392",
+      "annotation_quality": {
+        "rows": 2373,
+        "approved": 2265,
+        "not_approved": 108,
+        "flawed": 1,
+        "validator_issue_count": 107,
+        "quality_status": "needs_review"
+      },
+      "excluded_internal_columns": [
+        "annotation_retry_feedback"
+      ],
+      "annotation_source_samples_sha256": "8552c4333bfa29b5674ab7caa05e7e5cdff4c0e8524220f57d8e5bc6435781fc",
+      "stale_relative_to_current_samples": false,
+      "final_correctness": {
+        "fail": 2167,
+        "pass": 206
+      },
+      "selectively_refreshed_rows": 206,
+      "sample_rows": 2373,
+      "placeholder_rows": 67,
+      "collected_tasks": 475,
+      "excluded_tasks": 67,
+      "pre_completion_sha256": "52ec948df646e1e81f30e167f7fb9a047602e949470eb3856a8b6940eac703c9"
+    },
+    {
+      "path": "d/samples/train.parquet",
+      "rows": 2430,
+      "tasks": 542,
+      "bytes": 1619675,
+      "sha256": "502edd8d7d25d89173497d77a9b6439660903aab64a3b019696f41754995be5a",
+      "final_correctness": {
+        "pass": 195,
+        "fail": 2162,
+        "timeout": 3
+      },
+      "models": [
+        "deepseek-coder-1.3b"
+      ],
+      "source_jsonl_sha256": "f94581cd6252c84ec997e820cd43a0100f174677a7482f7b59c75752e7f195bc",
+      "normalized_duplicate_rows": 17,
+      "samples_per_task": 5,
+      "missing_tasks": 70,
+      "annotated": false,
+      "sample_rows": 2360,
+      "placeholder_rows": 70,
+      "collected_tasks": 472,
+      "excluded_tasks": 70,
+      "pre_completion_sha256": "b22629048e0648633dd3ce8f0ab78705c799a5536fa9f4c1f329cc9841cf6fab"
+    },
+    {
+      "path": "go/samples/train.parquet",
+      "rows": 2525,
+      "tasks": 542,
+      "bytes": 2421480,
+      "sha256": "1f50236877988f4fab83a318cb92995fe02434b72f9bad6c5f56829ab17927b8",
+      "final_correctness": {
+        "fail": 1728,
+        "pass": 736,
+        "timeout": 17
+      },
+      "models": [
+        "deepseek-coder-1.3b"
+      ],
+      "sample_rows": 2481,
+      "placeholder_rows": 44,
+      "collected_tasks": 498,
+      "excluded_tasks": 44,
+      "pre_completion_sha256": "99468b6336bdd8fdf1243652e073e8d03d2b2b31865c720f7a04e43825a31202"
+    },
+    {
+      "path": "d/annotated/train.parquet",
+      "rows": 2430,
+      "tasks": 542,
+      "bytes": 4116480,
+      "sha256": "01fb32d41f42ca36c54c277da2d966b37d061b7e2087ebeb94230c60b53d0a01",
+      "annotation_quality": {
+        "rows": 2360,
+        "approved": 2149,
+        "not_approved": 211,
+        "flawed": 34,
+        "quality_status": "needs_review",
+        "explanations_enabled": false,
+        "excluded_internal_columns": []
+      },
+      "final_correctness": {
+        "pass": 195,
+        "fail": 2162,
+        "timeout": 3
+      },
+      "sample_rows": 2360,
+      "placeholder_rows": 70,
+      "collected_tasks": 472,
+      "excluded_tasks": 70,
+      "pre_completion_sha256": "bb06df802476364c98281441bf8df09016d8636245e4533722adc9c3fc41dacb"
+    },
+    {
+      "path": "go/annotated/train.parquet",
+      "rows": 2525,
+      "tasks": 542,
+      "bytes": 4538330,
+      "sha256": "645375d19f770218384af4d12c6eca20a0f12a96fca66989729493f1b027a9c7",
+      "annotation_quality": {
+        "rows": 2481,
+        "approved": 2424,
+        "not_approved": 57,
+        "flawed": 26,
+        "flawed_reasons": {
+          "": 2455,
+          "failed sample has no defect spans after span filtering": 24,
+          "annotation pipeline fallback after error": 2
+        },
+        "explanations_enabled": false,
+        "quality_status": "needs_review"
+      },
+      "excluded_internal_columns": [],
+      "sample_rows": 2481,
+      "placeholder_rows": 44,
+      "collected_tasks": 498,
+      "excluded_tasks": 44,
+      "pre_completion_sha256": "c2b7e3ff97f73fa6f242e1f6f094a674f646da9734badd7a69fe06224d640349"
+    },
+    {
+      "path": "python/annotated/train.parquet",
+      "rows": 2678,
+      "tasks": 542,
+      "bytes": 3385218,
+      "sha256": "09d45c57eb937fe9ef532fd535182153806035d5d71f1426ceb4eef3a691cd06",
+      "annotation_quality": {
+        "rows": 2670,
+        "approved": 2627,
+        "not_approved": 43,
+        "flawed": 10,
+        "flawed_reasons": {
+          "": 2660,
+          "annotation pipeline fallback after error": 8,
+          "failed sample has no defect spans after span filtering": 2
+        },
+        "explanations_enabled": false,
+        "quality_status": "needs_review"
+      },
+      "excluded_internal_columns": [],
+      "sample_rows": 2670,
+      "placeholder_rows": 8,
+      "collected_tasks": 534,
+      "excluded_tasks": 8,
+      "pre_completion_sha256": "a09524df3ee07adf126de8c03b69f3c47dd39512436b91e51343ca50edd508ee"
+    }
+  ],
+  "sources": {
+    "python": "artifacts/runs/dsc_python_deepseek_coder_1_3b_server_full_w2_v1",
+    "racket": "artifacts/release/dsc_racket_deepseek_coder_1_3b_merged_v2_export_verified.jsonl",
+    "racket_annotated": "artifacts/data/dsc_racket_deepseek_annotated_network_rescue_v4",
+    "d": "artifacts/release/dsc_d_deepseek_coder_1_3b_merged_v1.jsonl",
+    "go_samples": "artifacts/data/dsc_go_deepseek_coder_1_3b_final_v2",
+    "d_annotated": "artifacts/annotations/dsc_d_deepseek_coder_1_3b_merged_v1_no_explanations",
+    "go_annotated": "artifacts/annotations/dsc_go_deepseek_final_v2_no_explanations",
+    "python_annotated": "artifacts/annotations/dsc_python_deepseek_hf_v1_no_explanations"
+  },
+  "annotation_agents": {
+    "producer": "gpt-oss-120b",
+    "reviewer": "google/gemma-4-31B-it"
+  },
+  "revalidation_history": [
+    {
+      "path": "racket/samples/train.parquet",
+      "previous_revision": "99a24d519cd5e500197647fd272511710b5b3530",
+      "previous_file": {
+        "path": "racket/samples/train.parquet",
+        "rows": 2373,
+        "tasks": 475,
+        "bytes": 1513061,
+        "sha256": "8d3906e8719108d497f69937fa21577e71914d0c147b2f05f28470c3b5a72aba",
+        "final_correctness": {
+          "fail": 2373
+        },
+        "models": [
+          "deepseek-coder-1.3b"
+        ]
+      },
+      "evidence_sha256": "d8e51310389edb45aba8d80f6f618a6ba727db4890a166f36b4b42bd709de57c",
+      "changed_samples": 206
+    }
+  ],
+  "annotation_refresh_history": [
+    {
+      "path": "racket/annotated/train.parquet",
+      "previous_revision": "f98aaede95321ae2495ae2fb3985fa869a0fbfcb",
+      "previous_file": {
+        "path": "racket/annotated/train.parquet",
+        "rows": 2373,
+        "tasks": 475,
+        "bytes": 4695190,
+        "sha256": "bc3c8d5ce270ecd7021313e52e216e32cdbdaf5118c736979f2f1766d684da14",
+        "annotation_quality": {
+          "rows": 2373,
+          "approved": 2264,
+          "not_approved": 109,
+          "flawed": 1,
+          "flawed_reasons": {
+            "": 2372,
+            "annotation pipeline fallback after error": 1
+          },
+          "validator_issue_count": 108,
+          "quality_status": "needs_review"
+        },
+        "excluded_internal_columns": [
+          "annotation_retry_feedback"
+        ],
+        "annotation_source_samples_sha256": "8d3906e8719108d497f69937fa21577e71914d0c147b2f05f28470c3b5a72aba",
+        "stale_relative_to_current_samples": true
+      },
+      "refreshed_rows": 206
+    }
+  ],
+  "task_coverage_manifest": "task_coverage_manifest.json"
+}

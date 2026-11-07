@@ -1,0 +1,104 @@
+{
+  "model": "Qwen/Qwen3.5-27B-FP8",
+  "tasks": 542,
+  "collected_tasks": 534,
+  "excluded_tasks": 8,
+  "sample_rows": 2667,
+  "placeholder_rows": 8,
+  "rows": 2675,
+  "final_correctness": {
+    "pass": 1616,
+    "fail": 1045,
+    "timeout": 6
+  },
+  "by_dataset": {
+    "humaneval": {
+      "tasks": 164,
+      "collected_tasks": 163,
+      "excluded_tasks": 1,
+      "sample_rows": 814,
+      "final_correctness": {
+        "pass": 568,
+        "fail": 245,
+        "timeout": 1
+      }
+    },
+    "mbpp": {
+      "tasks": 378,
+      "collected_tasks": 371,
+      "excluded_tasks": 7,
+      "sample_rows": 1853,
+      "final_correctness": {
+        "fail": 800,
+        "pass": 1048,
+        "timeout": 5
+      }
+    }
+  },
+  "bytes": 977841,
+  "sha256": "32e7373b368e0ba16f2984f565bb08994bf575797cb4e1a2f6ca85954f3d5f6a",
+  "recovered_policy_indices": [
+    1066
+  ],
+  "source_files_sha256": {
+    "dataset_info.json": "061cfa344ff7dd18c92d9b10c1c3abaad90ca7f3b0255b837222e7f180258a28",
+    "state.json": "0d545b5377d7d10907b2656432dc0a3c3306469957dd6b5650c120b562449ffc",
+    "data-00000-of-00001.arrow": "07a8cacaad622e31f8ecefe129ca753adac935e3ccd658326f8c97eb4010835d"
+  },
+  "recovered_helper_indices": [],
+  "helper_audit_sha256": null,
+  "quarantined_source_indices": [],
+  "quarantined_tasks": [],
+  "original_sample_rows": 2667,
+  "aggregate_audit": {
+    "rows": 2667,
+    "reference_controls": 534,
+    "reference_statuses": {
+      "pass": 534
+    },
+    "candidate_statuses": {
+      "pass": 2316,
+      "fail": 349,
+      "timeout": 2
+    },
+    "failure_kinds": {
+      "pass": 2316,
+      "assertion_failure": 287,
+      "candidate_compile_or_name_error": 14,
+      "runtime_or_other_failure": 35,
+      "python_name_error_requires_inspection": 13,
+      "timeout": 2
+    },
+    "reference_failures": [],
+    "status_changes": [],
+    "lost_passes": [],
+    "potential_recoveries": [],
+    "model_calls": 0,
+    "dataset_modified": false
+  },
+  "differential_ledger_audit": {
+    "rows": 2667,
+    "matched": 2667,
+    "aggregate_pass_final_negative": 701,
+    "upstream_policy_negative_indices": [
+      976,
+      1066,
+      2161,
+      2160,
+      2158
+    ],
+    "negative_failure_reasons": {
+      "VALUE_OR_MUTATION_MISMATCH": 22550,
+      "DIFFERENTIAL_EXECUTION_ERROR": 463
+    },
+    "source_modified": false,
+    "model_calls": 0
+  },
+  "policy_audit_sha256": "3e63326020d1dba6cab2eb103b59ff754926c7f6a1e6705211314042779739ab",
+  "annotated": false,
+  "normalized_duplicate_rows": 593,
+  "per_task_sample_counts": {
+    "5": 531,
+    "4": 3
+  }
+}

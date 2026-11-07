@@ -1,0 +1,131 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "rows": 2208,
+  "tasks": 542,
+  "source_tasks": 542,
+  "final_correctness": {
+    "fail": 2077,
+    "pass": 38,
+    "timeout": 1
+  },
+  "rows_by_dataset": {
+    "humaneval": 663,
+    "mbpp": 1453
+  },
+  "tasks_by_dataset": {
+    "humaneval": 140,
+    "mbpp": 310
+  },
+  "task_group_sizes": {
+    "5": 334,
+    "4": 102,
+    "3": 11,
+    "1": 1,
+    "2": 2
+  },
+  "task_outcomes": {
+    "complete": 334,
+    "partial_samples": 116,
+    "skipped": 92
+  },
+  "skipped_reason_codes": {
+    "REQUIRED_CASE_MISMATCH": 40,
+    "TRANSLATION_NOT_APPROVED": 52
+  },
+  "normalized_duplicate_rows": 4,
+  "sha256": "ed270c6db0661fc82040b924cba17dd84204a32175cfe3e9b2477a73a26d303c",
+  "bytes": 2735454,
+  "source_files_sha256": {
+    "data-00000-of-00001.arrow": "6be3aff11a07cca156d6db07ac4d0225501d918ba6a2bb1a3feb5dcdadc45c78",
+    "dataset_info.json": "b243df43f0865bc3c7c2ee3a82be872bfdd04642007680626ea60a6b392a2fa4",
+    "state.json": "4bec95ad902d6fdf38ab596b4bc67eab99c6ebc849a56755282a74d520ade7dd"
+  },
+  "source_generation_manifest_sha256": "6e7435ff9a1efe3237b6e730edf62f999ea287f4660a8c23d57dd4b631091e0d",
+  "generation": {
+    "total_slots": 2710,
+    "saved_slots": 2710,
+    "complete": true,
+    "finish_reasons": {
+      "stop": 2533,
+      "length": 177
+    },
+    "empty_outputs": 0,
+    "tests_executed": 0,
+    "postprocessing_executed": 0,
+    "processing_workers": 5
+  },
+  "aggregate_audit": {
+    "rows": 2116,
+    "references": 450,
+    "reference_statuses": {
+      "pass": 450
+    },
+    "candidate_statuses": {
+      "fail": 2053,
+      "pass": 62,
+      "timeout": 1
+    },
+    "failure_kinds": {
+      "compile_error": 1944,
+      "assertion_failure": 107,
+      "pass": 62,
+      "runtime_failure": 2,
+      "timeout": 1
+    },
+    "unexpected_aggregate_pass": [
+      419,
+      428,
+      501,
+      499,
+      500,
+      511,
+      665,
+      897,
+      900,
+      923,
+      1026,
+      1086,
+      1105,
+      1256,
+      1354,
+      1355,
+      1487,
+      1488,
+      1490,
+      1780,
+      1861,
+      1951,
+      2066,
+      2099
+    ],
+    "prior_pass_not_reproduced": [],
+    "source_files_sha256": {
+      "dataset_info.json": "b243df43f0865bc3c7c2ee3a82be872bfdd04642007680626ea60a6b392a2fa4",
+      "state.json": "4bec95ad902d6fdf38ab596b4bc67eab99c6ebc849a56755282a74d520ade7dd",
+      "data-00000-of-00001.arrow": "6be3aff11a07cca156d6db07ac4d0225501d918ba6a2bb1a3feb5dcdadc45c78"
+    },
+    "elapsed_seconds": 144.52462396398187,
+    "model_calls": 0
+  },
+  "differential_audit": {
+    "selected_rows": 62,
+    "checked_rows": 62,
+    "statuses": {
+      "pass": 38,
+      "fail": 24
+    },
+    "errors": [],
+    "recovered": [],
+    "revoked": [],
+    "model_calls": 0,
+    "elapsed_seconds": 27.188799588009715
+  },
+  "annotated": false,
+  "note": "No solutions, raw answers, tests, historical correctness labels or original rows were changed. Large audit ledgers are stored separately.",
+  "sample_rows": 2116,
+  "placeholder_rows": 92,
+  "collected_tasks": 450,
+  "excluded_tasks": 92,
+  "pre_completion_sha256": "3f40d255038e355dea0708cb317f11fb711bb50d8c3a28055763f47fa7ccd4db",
+  "task_coverage_manifest": "task_coverage_manifest.json"
+}

@@ -1,0 +1,63 @@
+{
+  "language": "go",
+  "model": "Qwen/Qwen3.5-2B",
+  "tasks": 542,
+  "collected_tasks": 362,
+  "excluded_tasks": 180,
+  "sample_rows": 1602,
+  "placeholder_rows": 180,
+  "rows": 1782,
+  "final_correctness": {
+    "fail": 1330,
+    "pass": 259,
+    "timeout": 13
+  },
+  "by_dataset": {
+    "humaneval": {
+      "tasks": 164,
+      "collected_tasks": 151,
+      "excluded_tasks": 13,
+      "sample_rows": 645,
+      "final_correctness": {
+        "fail": 564,
+        "pass": 76,
+        "timeout": 5
+      }
+    },
+    "mbpp": {
+      "tasks": 378,
+      "collected_tasks": 211,
+      "excluded_tasks": 167,
+      "sample_rows": 957,
+      "final_correctness": {
+        "fail": 766,
+        "pass": 183,
+        "timeout": 8
+      }
+    }
+  },
+  "annotation_quality": {
+    "approved": 1583,
+    "not_approved": 19,
+    "flawed": 1,
+    "recovered": 23,
+    "approved_positive": 259,
+    "approved_negative": 1324
+  },
+  "source_sample_sha256": "6d0c71d32bb6e8bc66869980648f8e6d6766cdd7c8bd3935173d19e3f7a60e8a",
+  "source_revision": "0febcd489f645640bc5f3e107a7061a0d5264f1f",
+  "source_annotation_files_sha256": {
+    "dataset_info.json": "eb6b9c1cfbd5960d6f05bc873b8c37bd4ec17fa19cfa502e33dc0f51ef9f0b29",
+    "state.json": "272a84a21d8d14c08b92c4537ab0f55ee368ebebe6a2a0ad96166b2002e24e65",
+    "data-00000-of-00001.arrow": "89bc8d3e2946d99dfdd65eae59a124f1e45bc612352b214c00700ad016d8f4a5"
+  },
+  "tokenizer_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "producer": "gpt-oss-120b",
+  "reviewer": "google/gemma-4-31B-it",
+  "explanations_generated": false,
+  "original_fields_unchanged": true,
+  "approved_baseline_unchanged": true,
+  "warnings_in_nonapproved_rows": {},
+  "sha256": "6eda7f884028582ff7b526d84d74893d23645ac0825a1945647f4b51a9290e13",
+  "bytes": 4334356
+}

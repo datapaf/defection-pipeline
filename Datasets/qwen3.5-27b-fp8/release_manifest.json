@@ -1,0 +1,45 @@
+{
+  "model": "Qwen/Qwen3.5-27B-FP8",
+  "language_releases": {
+    "python": "python/release_manifest.json",
+    "racket": "racket/release_manifest.json",
+    "go": "go/release_manifest.json",
+    "d": "d/release_manifest.json"
+  },
+  "annotation_releases": {
+    "go": "go/annotated/release_manifest.json",
+    "d": "d/annotated/release_manifest.json",
+    "python": "python/annotated/release_manifest.json",
+    "racket": "racket/annotated/release_manifest.json"
+  },
+  "service_metadata_normalization": {
+    "parent_revision": "7fcbb26ca865ae1a24cb74d47a4aa785a0e513a0",
+    "changed_files": {
+      "go/samples/train.parquet": {
+        "before_sha256": "1d4c4ab482a2a31315a255dc41153be67ada8a0a5dbc24daef8b959f46608aa4",
+        "sha256": "f72566876f5ff9f05aa64d0158ada135d7949b65beee61ca188160a060d75b85",
+        "bytes": 1299443,
+        "changed_exclusion_stage_rows": 178
+      },
+      "go/annotated/train.parquet": {
+        "before_sha256": "5523fc538c6c4fe22313e147eeb98f243864355522fbcc46814e8425549104ff",
+        "sha256": "99240ea8b0b3036f321afbcc3c3ad195f9549052f70edd21dfff2e91f4d16863",
+        "bytes": 2984874,
+        "changed_exclusion_stage_rows": 178
+      },
+      "d/samples/train.parquet": {
+        "before_sha256": "725b5aef6f1cd62d08f56d14717d409904238db5a2d4296e1e1989bcc30c5bbd",
+        "sha256": "db0f0a5bbd90a488d89efbc0cd997cb2d22a551b1b004370a8533c63962b737e",
+        "bytes": 1079752,
+        "changed_exclusion_stage_rows": 116
+      },
+      "d/annotated/train.parquet": {
+        "before_sha256": "3a9d07078771944397842591cded3995f195d4fd4be091183399f0802d864bf0",
+        "sha256": "4c5e118d701637edfea019a3025cd9f83e55f7cf5cc687fabb141bd8a0612cfa",
+        "bytes": 2975114,
+        "changed_exclusion_stage_rows": 116
+      }
+    },
+    "real_samples_and_annotations_unchanged": true
+  }
+}

@@ -1,0 +1,234 @@
+---
+pretty_name: Defection DeepSeek-Coder 1.3B
+configs:
+- config_name: python-samples
+  data_files:
+  - split: train
+    path: python/samples/train.parquet
+- config_name: racket-samples
+  data_files:
+  - split: train
+    path: racket/samples/train.parquet
+- config_name: racket-annotated
+  data_files:
+  - split: train
+    path: racket/annotated/train.parquet
+- config_name: d-samples
+  data_files:
+  - split: train
+    path: d/samples/train.parquet
+- config_name: go
+  data_files:
+  - split: train
+    path: go/samples/train.parquet
+- config_name: d-annotated
+  data_files:
+  - split: train
+    path: d/annotated/train.parquet
+- config_name: go-annotated
+  data_files:
+  - split: train
+    path: go/annotated/train.parquet
+- config_name: python-annotated
+  data_files:
+  - split: train
+    path: python/annotated/train.parquet
+---
+
+# Defection DeepSeek-Coder 1.3B
+
+
+<!-- task-coverage:start -->
+## Task Coverage And Sample Statistics
+
+Every published configuration contains the same **542 source tasks**: 164 HumanEval and 378 MBPP+ v0.2.0 tasks. Full task coverage does not mean successful translation.
+
+| Language | Version | Total Tasks | Collected Tasks | Excluded Tasks | Real Samples | Pass | Fail | Timeout | Pass % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| D | annotated | 542 | 472 | 70 | 2360 | 195 | 2162 | 3 | 8.26% |
+| D | samples | 542 | 472 | 70 | 2360 | 195 | 2162 | 3 | 8.26% |
+| Go | annotated | 542 | 498 | 44 | 2481 | 736 | 1728 | 17 | 29.67% |
+| Go | samples | 542 | 498 | 44 | 2481 | 736 | 1728 | 17 | 29.67% |
+| Python | annotated | 542 | 534 | 8 | 2670 | 922 | 1726 | 22 | 34.53% |
+| Python | samples | 542 | 534 | 8 | 2670 | 922 | 1726 | 22 | 34.53% |
+| Racket | annotated | 542 | 475 | 67 | 2373 | 206 | 2167 | 0 | 8.68% |
+| Racket | samples | 542 | 475 | 67 | 2373 | 206 | 2167 | 0 | 8.68% |
+
+### Statistics By Source Benchmark
+
+| Language | Version | Benchmark | Total Tasks | Collected Tasks | Excluded Tasks | Real Samples | Pass | Fail | Timeout |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| D | annotated | humaneval | 164 | 147 | 17 | 735 | 43 | 692 | 0 |
+| D | annotated | mbpp | 378 | 325 | 53 | 1625 | 152 | 1470 | 3 |
+| D | samples | humaneval | 164 | 147 | 17 | 735 | 43 | 692 | 0 |
+| D | samples | mbpp | 378 | 325 | 53 | 1625 | 152 | 1470 | 3 |
+| Go | annotated | humaneval | 164 | 161 | 3 | 802 | 200 | 588 | 14 |
+| Go | annotated | mbpp | 378 | 337 | 41 | 1679 | 536 | 1140 | 3 |
+| Go | samples | humaneval | 164 | 161 | 3 | 802 | 200 | 588 | 14 |
+| Go | samples | mbpp | 378 | 337 | 41 | 1679 | 536 | 1140 | 3 |
+| Python | annotated | humaneval | 164 | 162 | 2 | 810 | 295 | 509 | 6 |
+| Python | annotated | mbpp | 378 | 372 | 6 | 1860 | 627 | 1217 | 16 |
+| Python | samples | humaneval | 164 | 162 | 2 | 810 | 295 | 509 | 6 |
+| Python | samples | mbpp | 378 | 372 | 6 | 1860 | 627 | 1217 | 16 |
+| Racket | annotated | humaneval | 164 | 155 | 9 | 775 | 28 | 747 | 0 |
+| Racket | annotated | mbpp | 378 | 320 | 58 | 1598 | 178 | 1420 | 0 |
+| Racket | samples | humaneval | 164 | 155 | 9 | 775 | 28 | 747 | 0 |
+| Racket | samples | mbpp | 378 | 320 | 58 | 1598 | 178 | 1420 | 0 |
+
+### Excluded Task Records
+
+Each task without a real sample has exactly **one** service record, not five fabricated samples. `row_type="excluded_task"` and `excluded_from_evaluation=true` identify it. Model answers, translated references, execution/correctness labels and annotations are null. Its `original` field retains the source Python task when that column exists.
+
+`exclusion_reason` contains a confirmed pipeline reason when a matching run log is available; `exclusion_stage` and `exclusion_evidence` record its stage and provenance. `NO_PUBLISHED_SAMPLES` / stage `unknown` means the exact failure could not be established; it does **not** assert a translation failure. `source_task_key` is the common task identity. `coverage_version=1` identifies this additive metadata layer.
+
+**Evaluation and sample statistics must filter `row_type == "sample"` (equivalently, `excluded_from_evaluation == false`).** Service records are neither pass, fail, timeout nor hallucinations and do not enter denominators. The HF viewer row count includes service records; Real Samples above does not. Partial tasks with real samples are not padded to five rows.
+
+All original sample fields and annotation payloads are unchanged. Annotated configurations repeat the corresponding samples and must not be added to sample totals. Historical audit and annotation-source hashes still describe the unchanged real-sample slice. Earlier narrative sample/task counts refer to real samples and collected tasks, not service records. `task_coverage_manifest.json` records before/after hashes and counts. Existing uncommon historical correctness labels, if any, are retained without reclassification.
+<!-- task-coverage:end -->
+
+Samples generated by DeepSeek-Coder 1.3B, with annotation outputs for Python, Racket, D and Go.
+GPT-OSS datasets are published separately at gpt-oss-120b.
+All data in this repository is published on main.
+Source tasks: HumanEval and updated MBPP+, 542 tasks in total.
+Generation model refers to sampled solutions, not necessarily translation or review agents.
+Python translation: GPT-OSS-120B; reviewer: google/gemma-4-31B-it.
+
+
+Status counts use final_correctness_status, which incorporates differential
+verification, not just model_output_execution_status. Failed solutions are
+retained deliberately for defect analysis. Racket defect annotations are available as racket-annotated; see the quality warning below. Racket includes two partial tasks with four samples each;
+the other included tasks have five samples. Repeated sampled code is retained.
+Original source provenance and correctness fields are preserved. Full run logs,
+caches and standalone audit logs are not included. Checksums are recorded in
+release_manifest.json.
+
+## Racket annotation quality warning
+
+The racket-annotated configuration contains all 2373 source samples
+across 475 tasks. This is the complete annotation run output, not a fully
+validated or approved-only release. No rows were silently dropped.
+
+- annotation_approved=true: 2264 rows.
+- annotation_approved=false: 109 rows.
+- flawed=true: 1 rows (overlaps non-approved rows).
+- Structural/approval validator issues: 108; issue count is not a row count.
+
+Consumers must inspect annotation_approved, flawed and flawed_reason.
+These flags concern annotation quality, not sampled-solution correctness.
+The solution generator is DeepSeek-Coder 1.3B; annotation producer agents use
+GPT-OSS-120B and reviewer agents use google/gemma-4-31B-it. This annotation
+release describes the original Racket samples before export revalidation;
+see the version warning in the revalidation section below.
+
+This version includes targeted rescue runs and corrected tokenizer loading,
+character offsets and defect-token alignment. Internal retry prompt context
+is excluded from the published file. All quality flags are retained.
+
+## D samples
+
+The `d-samples` configuration contains 472 of 542 tasks (87.1%), with
+2360 samples and exactly five samples per task. HumanEval: 147 tasks;
+MBPP+: 325 tasks. Final correctness: 195 pass, 2162 fail, 3 timeout.
+The generator is DeepSeek-Coder 1.3B; translation uses GPT-OSS-120B
+and review uses google/gemma-4-31B-it. These are unannotated samples.
+
+Seventeen whitespace-normalized duplicate solutions are retained and flagged
+in `solution_identity`; correctness labels are not changed for duplicates.
+Four incomplete legacy rows were excluded rather than concatenated with
+complete task groups. Source parts used different protocol timeout policies;
+merging does not constitute a fresh execution-based revalidation.
+
+## Go samples
+
+The go configuration contains 2481 samples across 498 tasks (161 HumanEval
+and 337 MBPP), generated by DeepSeek-Coder 1.3B. Final correctness: 736 pass,
+1728 fail, 17 timeout. These are unannotated samples; failed solutions are
+intentionally retained for defect annotation. Repeated normalized solutions
+are retained with their duplicate flags. Standalone run audit logs are not included.
+
+## D annotation quality warning
+
+The `d-annotated` configuration contains all 2360 samples across 472 tasks.
+No source rows were dropped. This is the full annotation output, not an
+approved-only release:
+
+- `annotation_approved=true`: 2149 rows (including 195 originally passing rows).
+- `annotation_approved=false`: 211 rows.
+- `flawed=true`: 34 rows, all within the non-approved group; these failed samples
+  have no retained defect spans.
+- Explanation generation was disabled; `defect_explanations` is empty.
+
+Consumers must inspect `annotation_approved`, `flawed`, and `flawed_reason`.
+These flags concern annotation quality, not original solution correctness.
+Original correctness remains 195 pass, 2162 fail, and 3 timeout. Annotation
+producer agents use GPT-OSS-120B, reviewers use google/gemma-4-31B-it.
+The original D samples file and other language datasets have not been changed.
+
+## Racket export revalidation (2026-10-25)
+
+The Racket samples retain all 2373 rows across 475 tasks.
+Only 206 samples were normalized by appending `(provide <entry-point>)`.
+Their algorithms, raw model outputs, translated tests, and expected answers are unchanged.
+Each passed the unchanged saved RackUnit tests and every saved Python-oracle-verified
+differential case. The original JSON adapter and translated reference were re-executed;
+the reference had to match every saved Python oracle result before candidate approval.
+No new model calls or newly generated tests were used. This is interface normalization,
+not a claim that the raw model generation supplied the required export.
+
+Final correctness: {"fail": 2167, "pass": 206}.
+`export_revalidation` records per-row provenance. The original version remains in
+repository history and in the pinned local download. The existing Racket annotated
+configuration has now been selectively refreshed for the 206 corrected samples;
+see the annotation refresh section below.
+Other language files are unchanged.
+
+## Go annotation quality
+
+The go-annotated configuration contains all 2481 source samples across
+498 tasks. Annotation approval: 2424 approved and 57
+not approved. Inspect annotation_approved, flawed and flawed_reason before use.
+This is the complete run output, not an approved-only release. No rows were dropped.
+
+Of the non-approved rows, 24 have no remaining defect spans after filtering,
+31 did not pass fix/span review, and 2 used a technical-error fallback after
+a tag-stripping invariant failure. These quality flags do not change the
+original solution correctness labels.
+
+Natural-language defect explanations and their reviewer were deliberately
+disabled to reduce annotation time; defect_explanations is empty by design.
+Fix validation, span filtering and defect-token labels remain enabled.
+The solution generator is DeepSeek-Coder 1.3B; annotation agents use
+GPT-OSS-120B and google/gemma-4-31B-it.
+
+## Racket selective annotation refresh (2026-10-25)
+
+The `racket-annotated` configuration now includes the 206 export-normalized positive
+samples across 85 tasks. Their annotations were rebuilt through the standard
+positive-row pipeline: no defect spans, empty explanations/fixes, freshly generated
+tokenization and token labels. No LLM calls were made. The other 2167 annotation
+payloads were preserved, including any earlier code cleaning; only source identities,
+duplicate metadata and export provenance were rebound to the current samples.
+
+Current annotation quality: 2265 approved, 108
+not approved, 1 flawed, 107 validator issues. Existing
+non-approved annotations outside the selection were not repaired. Earlier quality
+counts in this card describe the original annotation release.
+Final correctness: {"fail": 2167, "pass": 206}.
+The matching samples SHA256 is `8552c4333bfa29b5674ab7caa05e7e5cdff4c0e8524220f57d8e5bc6435781fc`.
+
+## Python annotation quality
+
+The python-annotated configuration contains all 2670 source samples across
+534 tasks. Annotation approval: 2627 approved and 43
+not approved. Inspect annotation_approved, flawed and flawed_reason before use.
+This is the complete run output, not an approved-only release. No rows were dropped.
+
+Of the non-approved rows, 2 have no remaining defect spans after filtering,
+33 did not pass fix/span review, and 8 used a technical-error fallback.
+These quality flags do not change the original solution correctness labels.
+
+Natural-language defect explanations and their reviewer were deliberately
+disabled to reduce annotation time; defect_explanations is empty by design.
+Fix validation, span filtering and defect-token labels remain enabled.
+The solution generator is DeepSeek-Coder 1.3B; annotation agents use
+GPT-OSS-120B and google/gemma-4-31B-it.

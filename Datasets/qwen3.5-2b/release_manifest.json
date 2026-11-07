@@ -1,0 +1,71 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "rows": 2507,
+  "tasks": 542,
+  "source_tasks": 542,
+  "incomplete_tasks": 11,
+  "repaired_indices": [
+    504,
+    505,
+    506,
+    619,
+    1259,
+    1518,
+    1521
+  ],
+  "final_correctness": {
+    "fail": 2392,
+    "pass": 64,
+    "timeout": 3
+  },
+  "rows_by_dataset": {
+    "humaneval": 784,
+    "mbpp": 1675
+  },
+  "tasks_by_dataset": {
+    "humaneval": 158,
+    "mbpp": 336
+  },
+  "normalized_duplicate_rows": 23,
+  "sha256": "8ec299df6f88c65c887eb324b49abe3577d5a84a05be2369705154debc0eed51",
+  "bytes": 2191364,
+  "source_files_sha256": {
+    "data-00000-of-00001.arrow": "c12d8dfebd4ec52ae7d9252835e6bd8257208142b770e289a12a05d7c66db71e",
+    "dataset_info.json": "051ba9faeb966227212c08a82812d3bcc021453b1e85a1b2252afc7f021f9481",
+    "state.json": "b5adee55c2f2920d5a4fb40a06fb9874e556438c276a763be7504927f06f9b05"
+  },
+  "evidence_sha256": "f87b2028c9d825ca091b289fbc6994cde5b3f5b3c79a86fcf518bff7c720b387",
+  "annotated": false,
+  "revalidation_history": [
+    {
+      "previous_revision": "aeacd06ee26545b7ceae4c9016650b923fa59e8a",
+      "previous_sha256": "b121777a7e64ecd40130eded4dd42fd94c41272206c256606e46fb1223360957",
+      "evidence_sha256": "501c1f06e63c74dfe3b05af6c949791b92b2b7e9609558951536bec8f4e4debc",
+      "promoted_indices": [
+        504,
+        505,
+        506,
+        1518,
+        1521
+      ],
+      "corrected_intermediate_status_rows": 45
+    }
+  ],
+  "corrected_intermediate_status_rows": 45,
+  "numeric_evidence_sha256": "501c1f06e63c74dfe3b05af6c949791b92b2b7e9609558951536bec8f4e4debc",
+  "sample_rows": 2459,
+  "placeholder_rows": 48,
+  "collected_tasks": 494,
+  "excluded_tasks": 48,
+  "pre_completion_sha256": "d442b96cd8cb99f4a1e8fe81b16210ad9724e0324648871cfee12e332adb82a4",
+  "task_coverage_manifest": "task_coverage_manifest.json",
+  "language_releases": {
+    "go": "go/release_manifest.json"
+  },
+  "annotation_releases": {
+    "go": "go/annotated/release_manifest.json",
+    "python": "python/annotated/release_manifest.json",
+    "racket": "racket/annotated/release_manifest.json",
+    "d": "d/annotated/release_manifest.json"
+  }
+}

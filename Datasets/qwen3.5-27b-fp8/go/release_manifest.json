@@ -1,0 +1,136 @@
+{
+  "tasks": 542,
+  "collected_tasks": 364,
+  "excluded_tasks": 178,
+  "sample_rows": 1788,
+  "placeholder_rows": 178,
+  "rows": 1966,
+  "final_correctness": {
+    "pass": 1128,
+    "fail": 652,
+    "timeout": 8
+  },
+  "by_dataset": {
+    "humaneval": {
+      "tasks": 164,
+      "collected_tasks": 152,
+      "excluded_tasks": 12,
+      "sample_rows": 746,
+      "final_correctness": {
+        "pass": 483,
+        "fail": 262,
+        "timeout": 1
+      }
+    },
+    "mbpp": {
+      "tasks": 378,
+      "collected_tasks": 212,
+      "excluded_tasks": 166,
+      "sample_rows": 1042,
+      "final_correctness": {
+        "pass": 645,
+        "fail": 390,
+        "timeout": 7
+      }
+    }
+  },
+  "model": "Qwen/Qwen3.5-27B-FP8",
+  "bytes": 1299443,
+  "sha256": "f72566876f5ff9f05aa64d0158ada135d7949b65beee61ca188160a060d75b85",
+  "source_files_sha256": {
+    "dataset_info.json": "07114414726650af04ba3ab2b64688e9c8147832800aa7fcebfaaa1fbe5f2344",
+    "state.json": "b658c37bcdd1db9bbe0d3550252e64bbeefbe51c84a34f511cbb4bc2892f7be0",
+    "data-00000-of-00001.arrow": "b27b72ae5877b6888eb3b2b97084e92fd79ea32a76e562c02744d9544a3d64d2"
+  },
+  "aggregate_audit": {
+    "rows": 1788,
+    "reference_controls": 364,
+    "reference_statuses": {
+      "pass": 364
+    },
+    "candidate_statuses": {
+      "pass": 1411,
+      "fail": 374,
+      "timeout": 3
+    },
+    "failure_kinds": {
+      "pass": 1411,
+      "runtime_or_other_failure": 374,
+      "timeout": 3
+    },
+    "reference_failures": [],
+    "status_changes": [],
+    "lost_passes": [],
+    "potential_recoveries": [],
+    "model_calls": 0,
+    "dataset_modified": false
+  },
+  "differential_ledger": {
+    "rows": 1788,
+    "matched": 1788,
+    "aggregate_pass_final_negative": 285,
+    "upstream_policy_negative_indices": [
+      782,
+      784,
+      927,
+      950,
+      954,
+      1505,
+      1507,
+      1506
+    ],
+    "negative_failure_reasons": {
+      "VALUE_OR_MUTATION_MISMATCH": 23526,
+      "GO_CASE_TIMEOUT": 15,
+      "GO_CASE_TIMEOUT_CIRCUIT_BREAKER": 579
+    },
+    "source_modified": false,
+    "model_calls": 0
+  },
+  "fresh_negative_recheck": {
+    "selected_rows": 285,
+    "checked_rows": 284,
+    "statuses": {
+      "fail": 278,
+      "pass": 2,
+      "timeout": 4
+    },
+    "errors": [
+      {
+        "task": "mbpp/2",
+        "error": "Saved oracle differs from fresh source: {\"version\":1,\"value\":[\"dict\",[[[\"str\",\"case_id\"],[\"str\",\"mbpp_2_evalplus_plus_3bf80455f202\"]],[[\"str\",\"origin\"],[\"str\",\"evalplus_plus\"]],[[\"str\",\"actual\"],[\"dict\",[[[\"str\",\"status\"],[\"str\",\"pass\"]],[[\"str\",\"value\"],[\"tuple\",[[\"str\",\"DRwvS\"],[\"str\",\"ITntCqEvPi\"],[\"str\",\"SmJpP\"]]]],[[\"str\",\"error\"],[\"str\",\"\"]],[[\"str\",\"args_after\"],[\"list\",[[\"tuple\",[[\"str\",\"DRwvS\"],[\"str\",\"ITntCqEvPi\"],[\"str\",\"SmJpP\"],[\"str\",\"DRwvS\"]]],[\"tuple\",[[\"str\",\"DRwvS\"],[\"str\",\"ITntCqEvPi\"],[\"str\",\"SmJpP\"],[\"str\",\"tUqF\"],[\"str\",\"ITntCqEvPi\"]]]]]],[[\"str\",\"mutated\"],[\"bool\",false]]]]],[[\"str\",\"saved\"],[\"none\",null]],[[\"str\",\"saved_status\"],[\"str\",\"error\"]]]]}"
+      }
+    ],
+    "recovered": [
+      782,
+      784
+    ],
+    "revoked": [],
+    "model_calls": 0,
+    "elapsed_seconds": 1.7881279131397605,
+    "negative_only": true
+  },
+  "recovered_indices": [
+    782,
+    784
+  ],
+  "annotated": false,
+  "counterexample_recheck_sha256": "929f1c8d27f3b0122028f65399a344a83100cd40cd13d1648f8469e1a154ed25",
+  "counterexample_confirmed_indices": [
+    927
+  ],
+  "normalized_duplicate_rows": 249,
+  "per_task_sample_counts": {
+    "5": 338,
+    "4": 23,
+    "2": 3
+  },
+  "service_metadata_normalization": {
+    "parent_revision": "7fcbb26ca865ae1a24cb74d47a4aa785a0e513a0",
+    "before_sha256": "1d4c4ab482a2a31315a255dc41153be67ada8a0a5dbc24daef8b959f46608aa4",
+    "sha256": "f72566876f5ff9f05aa64d0158ada135d7949b65beee61ca188160a060d75b85",
+    "bytes": 1299443,
+    "changed_exclusion_stage_rows": 178,
+    "real_samples_and_annotations_unchanged": true
+  }
+}

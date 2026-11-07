@@ -1,0 +1,73 @@
+{
+  "language": "go",
+  "model": "qwen3.5-27b-fp8",
+  "tasks": 542,
+  "collected_tasks": 364,
+  "excluded_tasks": 178,
+  "sample_rows": 1788,
+  "placeholder_rows": 178,
+  "rows": 1966,
+  "final_correctness": {
+    "pass": 1128,
+    "fail": 652,
+    "timeout": 8
+  },
+  "by_dataset": {
+    "humaneval": {
+      "tasks": 164,
+      "collected_tasks": 152,
+      "excluded_tasks": 12,
+      "sample_rows": 746,
+      "final_correctness": {
+        "pass": 483,
+        "fail": 262,
+        "timeout": 1
+      }
+    },
+    "mbpp": {
+      "tasks": 378,
+      "collected_tasks": 212,
+      "excluded_tasks": 166,
+      "sample_rows": 1042,
+      "final_correctness": {
+        "pass": 645,
+        "fail": 390,
+        "timeout": 7
+      }
+    }
+  },
+  "annotation_quality": {
+    "rows": 1966,
+    "approved": 1716,
+    "not_approved": 72,
+    "flawed": 1
+  },
+  "source_sample_sha256": "f72566876f5ff9f05aa64d0158ada135d7949b65beee61ca188160a060d75b85",
+  "source_revision": "b6ff9d31f6e6b591c51c317c4c1ce2ddba3b57c1",
+  "tokenizer_revision": "97f5941bf617e31c5e237364a8602ce3f03a551a",
+  "producer": "gpt-oss-120b",
+  "reviewer": "google/gemma-4-31B-it",
+  "explanations_generated": false,
+  "original_fields_unchanged": true,
+  "identity": "annotation_source_id",
+  "warnings_in_nonapproved_rows": {},
+  "rejection_reasons": {
+    "review_rejected": 71,
+    "other_flawed": 1
+  },
+  "sha256": "99240ea8b0b3036f321afbcc3c3ad195f9549052f70edd21dfff2e91f4d16863",
+  "bytes": 2984874,
+  "service_metadata_normalization": {
+    "parent_revision": "7fcbb26ca865ae1a24cb74d47a4aa785a0e513a0",
+    "before_sha256": "5523fc538c6c4fe22313e147eeb98f243864355522fbcc46814e8425549104ff",
+    "sha256": "99240ea8b0b3036f321afbcc3c3ad195f9549052f70edd21dfff2e91f4d16863",
+    "bytes": 2984874,
+    "changed_exclusion_stage_rows": 178,
+    "real_samples_and_annotations_unchanged": true
+  },
+  "annotation_source_snapshot": {
+    "revision": "60dc371bc4cc03467fb065c7bba823221c8f437a",
+    "sha256": "1d4c4ab482a2a31315a255dc41153be67ada8a0a5dbc24daef8b959f46608aa4"
+  },
+  "current_source_sample_sha256": "f72566876f5ff9f05aa64d0158ada135d7949b65beee61ca188160a060d75b85"
+}
