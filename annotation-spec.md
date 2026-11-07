@@ -3,9 +3,9 @@
 
 | Field               | Value                                                                            |
 | ------------------- | -------------------------------------------------------------------------------- |
-| **Package root**    | `/home/georgy/defection-pipeline/`                                             |
+| **Package root**    | repository root                                                                  |
 | **Entrypoint**      | `run_annotation.py`                                                              |
-| **Module path**     | `/home/georgy/defection-pipeline/annotation/`                                  |
+| **Module path**     | `annotation/`                                                                    |
 | **Reference input** | `artifacts/data/dsc_python` (or any defection HF dataset with the same schema) |
 
 
@@ -38,7 +38,7 @@ This document specifies the **Defection Annotation Pipeline**: a multi-stage sys
 
 The pipeline SHALL:
 
-- Live under `/home/georgy/defection-pipeline/annotation/`, invoked via `run_annotation.py`.
+- Live under `annotation/`, invoked via `run_annotation.py`.
 - Reuse defection-pipeline config patterns (separate YAML configs), storage utilities, and Docker execution stack.
 - Process every selected row in the input HF dataset.
 - Distinguish **failing samples** (`hallucinated=true`) from **correct samples** (`hallucinated=false`).
@@ -444,7 +444,7 @@ All original input columns MUST be retained. The following columns MUST be added
 
 ### 5.3 Full-sequence fields
 
-Aligned with `/home/georgy/diff_dsc_dataset`:
+Aligned with the reference dataset layout:
 
 
 | Field        | Derivation                                                                                                                     |
@@ -454,7 +454,7 @@ Aligned with `/home/georgy/diff_dsc_dataset`:
 | `full_input` | `question + reply` (no separator)                                                                                              |
 | `input_ids`  | Prepend `bos_token_id` when defined; tokenize with `add_special_tokens=False`                                                  |
 
-`tokenized_sample` / `uncertainty_labels` are tokenized from `model_output` only. `uncertainty_labels` is aligned to `input_ids`: the model-prompt positions are labeled `-100` (masked) and the model-output labels occupy the trailing positions, matching `/home/georgy/diff_dsc_dataset`. `prompt_tokens` lists the prompt token strings (including `bos_token_id` when defined); `prompt_len` counts the prompt tokens in `input_ids`.
+`tokenized_sample` / `uncertainty_labels` are tokenized from `model_output` only. `uncertainty_labels` is aligned to `input_ids`: the model-prompt positions are labeled `-100` (masked) and the model-output labels occupy the trailing positions, matching that layout. `prompt_tokens` lists the prompt token strings (including `bos_token_id` when defined); `prompt_len` counts the prompt tokens in `input_ids`.
 
 ### 5.4 Agent JSON contracts
 

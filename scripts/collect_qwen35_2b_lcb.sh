@@ -2,7 +2,7 @@
 # Collect LiveCodeBench samples for each language in the Qwen3.5-2B dataset.
 # Runs languages one after another and returns to the shell when finished.
 set -u
-cd /home/georgy/defection-pipeline
+cd "$(dirname "$0")/.."
 
 configs=(
   configs/sampling/qwen35_2b_lcb_python.yaml

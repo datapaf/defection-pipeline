@@ -6,7 +6,7 @@ Self-contained reproduction of the Defection data-collection pipeline as a
 ## Validated Go dataset
 
 The frozen `dsc_go_v11` release is published separately on Hugging Face:
-[`DatapafOrg/dsc_go_validated_v11`](https://huggingface.co/datasets/DatapafOrg/dsc_go_validated_v11).
+`<hf-org>/dsc_go_validated_v11`.
 It contains 2,465 solutions for 493 HumanEval/MBPP tasks: 804 positive rows,
 1,650 failing rows, and 11 timeout rows. Seventy source tasks were deliberately
 excluded because Python↔Go equivalence could not be verified (62 tasks) or the
@@ -15,7 +15,7 @@ translation was not approved (8 tasks).
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("DatapafOrg/dsc_go_validated_v11", split="train")
+dataset = load_dataset("<hf-org>/dsc_go_validated_v11", split="train")
 ```
 
 The default Hugging Face revision is the compact release (about 34 MB to
@@ -24,7 +24,7 @@ download). The original 2 GB per-case audit remains available as revision
 
 ```python
 full_audit = load_dataset(
-    "DatapafOrg/dsc_go_validated_v11",
+    "<hf-org>/dsc_go_validated_v11",
     split="train",
     revision="full-audit-v11",
 )
